@@ -47,6 +47,9 @@ export default function ContactPage() {
               <p className="absolute -bottom-5 left-6 bg-gold-400 px-5 py-3 font-display text-xl text-forest-950 italic">Stacey Leahy</p>
             </Reveal>
             <Reveal delay={250}>
+              <Link href="/book" className="btn-gold mb-8 inline-flex items-center gap-3 px-7 py-4 text-xs font-semibold tracking-[0.16em] uppercase">
+                Book a consultation <span aria-hidden="true">→</span>
+              </Link>
               <dl className="space-y-6 pt-4">
                 <div>
                   <dt className="eyebrow text-gold-600">Call or text</dt>

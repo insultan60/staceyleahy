@@ -62,6 +62,9 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
+          <Link href="/book" className="btn-gold px-6 py-3 text-[0.95rem] font-medium">
+            Book a Call
+          </Link>
           <Link
             href="/contact"
             className="shimmer border border-gold-500 px-7 py-3 text-[0.95rem] font-medium text-ivory transition-colors duration-300 hover:bg-gold-500 hover:text-forest-950"
@@ -107,6 +110,9 @@ export default function SiteHeader() {
         <div className="mt-10 flex flex-wrap gap-4">
           <Link href="/contact" className="btn-gold px-8 py-4 text-sm font-semibold tracking-[0.16em] uppercase">
             Let&apos;s Talk
+          </Link>
+          <Link href="/book" className="border border-gold-500 px-8 py-4 text-sm font-semibold tracking-[0.16em] text-ivory uppercase">
+            Book a Call
           </Link>
         </div>
       </nav>

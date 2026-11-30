@@ -35,6 +35,11 @@ export default function SiteFooter() {
                   Let&apos;s Talk
                 </Link>
               </li>
+              <li>
+                <Link href="/book" className="transition-colors hover:text-gold-300">
+                  Book a Consultation
+                </Link>
+              </li>
             </ul>
           </nav>
 

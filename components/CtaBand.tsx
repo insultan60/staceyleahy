@@ -30,7 +30,7 @@ export default function CtaBand({
             Buying, selling, or just curious what your home is worth today? Stacey answers personally.
           </p>
           <div className="mt-10 flex flex-wrap gap-4">
-            <ButtonLink href="/contact">Let&apos;s talk</ButtonLink>
+            <ButtonLink href="/book">Book a consultation</ButtonLink>
             <ButtonLink href={agent.phoneHref} variant="outline" arrow={false}>
               {agent.phone}
             </ButtonLink>

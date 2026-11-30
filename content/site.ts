@@ -99,6 +99,9 @@ export const agent = {
   email: "stacey.leahy@compass.com",
   office: ["12001 Ventura Pl Ste 100", "Studio City, CA 91604"],
   areas: ["Los Angeles", "Burbank", "Toluca Lake", "Studio City"],
+  /** Google Calendar appointment schedule */
+  bookingUrl: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Unl98ddUubKEPElwFsgDVYMJnYI86WFBewEaTj7wLnM2GTk8py6o2zLH7F6cZYXyIa7u7t0QK",
+  bookingEmbed: "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0Unl98ddUubKEPElwFsgDVYMJnYI86WFBewEaTj7wLnM2GTk8py6o2zLH7F6cZYXyIa7u7t0QK?gv=true",
 };
 
 export const nav = [

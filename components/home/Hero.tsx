@@ -119,6 +119,9 @@ export default function Hero() {
                 Work With Stacey
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
+              <Link href="/book" className="text-xs font-semibold tracking-[0.16em] text-ivory uppercase underline decoration-gold-400 underline-offset-8 hover:text-gold-300">
+                Book a call
+              </Link>
             </div>
           </div>
 

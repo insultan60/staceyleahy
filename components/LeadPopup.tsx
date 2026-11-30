@@ -22,7 +22,7 @@ export default function LeadPopup() {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (pathname.startsWith("/contact") || localStorage.getItem(KEY)) return;
+    if (pathname.startsWith("/contact") || pathname.startsWith("/book") || localStorage.getItem(KEY)) return;
     const show = () => setOpen(true);
     const t = setTimeout(show, DELAY_MS);
     const onLeave = (e: MouseEvent) => { if (e.clientY <= 0) show(); };
