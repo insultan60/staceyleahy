@@ -94,35 +94,37 @@ export default function Testimonials() {
           </div>
         </div>
         <figure className="flex min-h-[24rem] flex-col justify-center pt-8" aria-live="polite">
-          <blockquote
-            key={index}
-            className={`enter font-display leading-[1.25] text-ivory/95 ${
-              current.quote.length > 500
-                ? "text-xl sm:text-[1.55rem]"
-                : current.quote.length > 250
-                  ? "text-2xl sm:text-[1.8rem]"
-                  : "text-2xl sm:text-[2.1rem]"
-            }`}
-          >
-            &ldquo;{current.quote}&rdquo;
-          </blockquote>
-          <figcaption key={`by-${index}`} className="enter mt-10 flex items-center gap-4 text-sm tracking-[0.2em] text-gold-300 uppercase [--d:150ms]">
-            <span className="h-px w-12 bg-gold-400" />
-            {current.author}, client of Stacey Leahy
-          </figcaption>
-          {current.source === "google" && (
-            <a
-              key={`g-${index}`}
-              href={current.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="enter mt-8 inline-flex items-center gap-3 self-start rounded-full border border-ivory/20 bg-ivory/5 px-5 py-2.5 text-sm text-ivory/85 transition-colors hover:border-gold-400 hover:text-ivory [--d:250ms]"
-            >
-              <GoogleG />
-              <span className="tracking-[0.2em] text-gold-300" aria-label={`${current.rating} out of 5 stars`}>★★★★★</span>
-              <span>Google review · Read on Google →</span>
-            </a>
-          )}
+          {/* Review card styled like a Google Maps review */}
+          <div key={index} className="enter rounded-2xl bg-white p-6 text-[#202124] shadow-[0_30px_80px_-30px_rgba(0,0,0,0.6)] sm:p-8" style={{ fontFamily: "Roboto, Arial, sans-serif" }}>
+            <div className="flex items-start gap-4">
+              <span
+                aria-hidden="true"
+                className="flex size-12 shrink-0 items-center justify-center rounded-full text-xl font-medium text-white"
+                style={{ background: ["#1a73e8", "#e8710a", "#188038", "#a142f4", "#d93025", "#12b5cb"][index % 6] }}
+              >
+                {current.author.replace(/[^A-Za-z]/g, "")[0]}
+              </span>
+              <figcaption className="min-w-0 flex-1">
+                <p className="text-base font-medium">{current.author}</p>
+                <p className="text-[13px] text-[#70757a]">{current.source === "google" ? "Google review" : "Client of Stacey Leahy"}</p>
+              </figcaption>
+              {current.source === "google" && <GoogleG className="size-7 shrink-0" />}
+            </div>
+            <div className="mt-4 flex items-center gap-2">
+              <span className="text-lg tracking-[0.05em] text-[#fbbc04]" aria-label={`${current.rating ?? 5} out of 5 stars`}>★★★★★</span>
+            </div>
+            <blockquote className={`mt-3 leading-relaxed text-[#3c4043] ${current.quote.length > 500 ? "text-[15px] sm:text-base" : "text-base sm:text-lg"}`}>
+              {current.quote}
+            </blockquote>
+            <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#e8eaed] pt-4 text-sm">
+              <span className="text-[#70757a]">Stacey Leahy Homes · Compass</span>
+              {current.source === "google" && current.url && (
+                <a href={current.url} target="_blank" rel="noopener noreferrer" className="font-medium text-[#1a73e8] hover:underline">
+                  View on Google →
+                </a>
+              )}
+            </div>
+          </div>
         </figure>
         </div>
       </div>
