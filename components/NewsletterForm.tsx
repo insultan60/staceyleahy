@@ -1,8 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { formData, sendLead } from "@/lib/lead";
 
-/** Design-only sign-up: validates and confirms in place, nothing is sent. */
+/** Newsletter sign-up, sent to Stacey via lib/lead.ts. */
 export default function NewsletterForm() {
   const [done, setDone] = useState(false);
 
@@ -17,14 +18,17 @@ export default function NewsletterForm() {
   return (
     <form
       className="mt-8 flex max-w-md items-end gap-4"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
+        try {
+          await sendLead("Newsletter sign-up", formData(e.currentTarget));
+        } catch {}
         setDone(true);
       }}
     >
       <label className="flex-1">
         <span className="sr-only">Email address</span>
-        <input type="email" required placeholder="Your email address" autoComplete="email" className="field text-ivory" />
+        <input name="email" type="email" required placeholder="Your email address" autoComplete="email" className="field text-ivory" />
       </label>
       <button
         type="submit"

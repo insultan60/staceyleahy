@@ -22,7 +22,7 @@ export default function TermsPage() {
         }
       />
       <section className="bg-ivory py-20 sm:py-28">
-        <div className="prose-article mx-auto max-w-3xl px-5 text-base sm:px-8" dangerouslySetInnerHTML={{ __html: html }} />
+        <div className="prose-article mx-auto max-w-3xl px-5 text-base break-words [&_a]:break-all sm:px-8" dangerouslySetInnerHTML={{ __html: html }} />
       </section>
     </>
   );

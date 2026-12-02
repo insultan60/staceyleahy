@@ -1,13 +1,16 @@
 "use client";
 
 import { useState } from "react";
+import { formData, sendLead } from "@/lib/lead";
 
 const INTERESTS = ["Buying", "Selling", "Both", "Leasing", "Just exploring"];
 
-/** Contact form (design only: validates and confirms in place, nothing is sent). */
+/** Contact form: sends the enquiry to Stacey (see lib/lead.ts). */
 export default function ContactForm() {
   const [interest, setInterest] = useState("Buying");
   const [sent, setSent] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState(false);
 
   if (sent) {
     return (
@@ -25,10 +28,19 @@ export default function ContactForm() {
   return (
     <form
       className="grid gap-8 sm:grid-cols-2"
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        const name = String(new FormData(e.currentTarget).get("name") || "").split(" ")[0];
-        setSent(name || "there");
+        const d = formData(e.currentTarget);
+        setBusy(true);
+        setError(false);
+        try {
+          await sendLead(`Website enquiry: ${d.interest}`, d);
+          setSent(String(d.name || "").split(" ")[0] || "there");
+        } catch {
+          setError(true);
+        } finally {
+          setBusy(false);
+        }
       }}
     >
       <fieldset className="sm:col-span-2">
@@ -53,21 +65,22 @@ export default function ContactForm() {
       </label>
       <label>
         <span className="eyebrow text-gold-600">Phone</span>
-        <input type="tel" autoComplete="tel" className="field text-ink" />
+        <input name="phone" type="tel" autoComplete="tel" className="field text-ink" />
       </label>
       <label className="sm:col-span-2">
         <span className="eyebrow text-gold-600">Email</span>
-        <input type="email" required autoComplete="email" className="field text-ink" />
+        <input name="email" type="email" required autoComplete="email" className="field text-ink" />
       </label>
       <label className="sm:col-span-2">
         <span className="eyebrow text-gold-600">How can Stacey help?</span>
-        <textarea rows={4} placeholder="Neighborhoods you love, timing, questions…" className="field resize-none text-ink" />
+        <textarea name="message" rows={4} placeholder="Neighborhoods you love, timing, questions…" className="field resize-none text-ink" />
       </label>
       <div className="flex flex-wrap items-center justify-between gap-6 sm:col-span-2">
         <p className="max-w-sm text-xs text-ink-soft">By sending, you agree to be contacted by Stacey Leahy about real estate. No spam, ever.</p>
-        <button type="submit" className="btn-gold shimmer px-10 py-4 text-sm font-semibold tracking-[0.16em] uppercase">
-          Send message →
+        <button type="submit" disabled={busy} className="btn-gold shimmer px-10 py-4 text-sm font-semibold tracking-[0.16em] uppercase disabled:opacity-60">
+          {busy ? "Sending…" : "Send message →"}
         </button>
+        {error && <p role="alert" className="w-full text-sm text-red-700">Something went wrong. Please call (424) 522-8484 or email stacey.leahy@compass.com.</p>}
       </div>
     </form>
   );

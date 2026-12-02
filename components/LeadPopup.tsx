@@ -5,15 +5,21 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { images } from "@/content/site";
+import { sendLead } from "@/lib/lead";
 
 /**
- * "Tailored listings" lead popup. Opens once per visitor after a short delay
- * (or when they move to leave on desktop), never on the contact page.
- * Leads POST as JSON to NEXT_PUBLIC_LEAD_ENDPOINT (e.g. a Formspree or Web3Forms URL).
+ * "Tailored listings" lead popup. Shows at most once per visitor (remembered for 30 days):
+ * after 30s on the site, or when they move to leave on desktop. Never on contact/book.
+ * Leads go through lib/lead.ts.
  */
-const ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "";
 const KEY = "sl-lead-popup";
-const DELAY_MS = 12000;
+const DELAY_MS = 30000;
+const SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
+
+const seen = () => {
+  const v = localStorage.getItem(KEY);
+  return !!v && (v === "subscribed" || Date.now() - Number(v) < SNOOZE_MS);
+};
 
 export default function LeadPopup() {
   const pathname = usePathname();
@@ -22,8 +28,12 @@ export default function LeadPopup() {
   const dialog = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (pathname.startsWith("/contact") || pathname.startsWith("/book") || localStorage.getItem(KEY)) return;
-    const show = () => setOpen(true);
+    if (pathname.startsWith("/contact") || pathname.startsWith("/book") || seen()) return;
+    const show = () => {
+      if (seen()) return;
+      localStorage.setItem(KEY, String(Date.now()));
+      setOpen(true);
+    };
     const t = setTimeout(show, DELAY_MS);
     const onLeave = (e: MouseEvent) => { if (e.clientY <= 0) show(); };
     document.addEventListener("mouseout", onLeave);
@@ -37,24 +47,14 @@ export default function LeadPopup() {
     if (!open && d.open) d.close();
   }, [open]);
 
-  const close = () => {
-    localStorage.setItem(KEY, String(Date.now()));
-    setOpen(false);
-  };
+  const close = () => setOpen(false);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(e.currentTarget));
+    const data = Object.fromEntries(new FormData(e.currentTarget)) as Record<string, string>;
     setState("sending");
     try {
-      if (ENDPOINT) {
-        const r = await fetch(ENDPOINT, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ ...data, subject: "New lead: Tailored listings", source: "Website popup", page: pathname }),
-        });
-        if (!r.ok) throw new Error(String(r.status));
-      }
+      await sendLead("New lead: Tailored listings", { ...data, source: "Website popup" });
       localStorage.setItem(KEY, "subscribed");
       setState("done");
     } catch {

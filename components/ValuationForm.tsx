@@ -1,14 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { formData, sendLead } from "@/lib/lead";
 
 const STEPS = ["The home", "The details", "About you"];
 
-/** Three-step home valuation request (design only: nothing is sent). */
+/** Three-step home valuation request (sent to Stacey via lib/lead.ts). */
 export default function ValuationForm() {
   const [step, setStep] = useState(0);
   const [done, setDone] = useState(false);
   const [address, setAddress] = useState("");
+  const collected = useRef<Record<string, string>>({});
 
   if (done) {
     return (
@@ -24,10 +26,14 @@ export default function ValuationForm() {
 
   return (
     <form
-      onSubmit={(e) => {
+      onSubmit={async (e) => {
         e.preventDefault();
-        if (step < STEPS.length - 1) setStep(step + 1);
-        else setDone(true);
+        collected.current = { ...collected.current, ...formData(e.currentTarget) };
+        if (step < STEPS.length - 1) return setStep(step + 1);
+        try {
+          await sendLead("Home valuation request", collected.current);
+        } catch {}
+        setDone(true);
       }}
     >
       {/* Progress */}
@@ -47,11 +53,11 @@ export default function ValuationForm() {
           <>
             <label className="sm:col-span-2">
               <span className="eyebrow text-gold-300">Property address</span>
-              <input required value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, city, ZIP" autoComplete="street-address" className="field text-ivory" />
+              <input name="address" required value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Street, city, ZIP" autoComplete="street-address" className="field text-ivory" />
             </label>
             <label>
               <span className="eyebrow text-gold-300">Property type</span>
-              <select required defaultValue="" className="field text-ivory [&>option]:text-ink">
+              <select name="type" required defaultValue="" className="field text-ivory [&>option]:text-ink">
                 <option value="" disabled>
                   Choose one
                 </option>
@@ -63,7 +69,7 @@ export default function ValuationForm() {
             </label>
             <label>
               <span className="eyebrow text-gold-300">Timeline</span>
-              <select required defaultValue="" className="field text-ivory [&>option]:text-ink">
+              <select name="timeline" required defaultValue="" className="field text-ivory [&>option]:text-ink">
                 <option value="" disabled>
                   When might you sell?
                 </option>
@@ -85,12 +91,12 @@ export default function ValuationForm() {
             ].map(([label, ph]) => (
               <label key={label}>
                 <span className="eyebrow text-gold-300">{label}</span>
-                <input inputMode="numeric" placeholder={ph} className="field text-ivory" />
+                <input name={label.toLowerCase()} inputMode="numeric" placeholder={ph} className="field text-ivory" />
               </label>
             ))}
             <label className="sm:col-span-2">
               <span className="eyebrow text-gold-300">Recent updates</span>
-              <textarea rows={3} placeholder="New roof, remodeled kitchen, pool…" className="field resize-none text-ivory" />
+              <textarea name="updates" rows={3} placeholder="New roof, remodeled kitchen, pool…" className="field resize-none text-ivory" />
             </label>
           </>
         )}
@@ -98,15 +104,15 @@ export default function ValuationForm() {
           <>
             <label>
               <span className="eyebrow text-gold-300">Full name</span>
-              <input required autoComplete="name" className="field text-ivory" />
+              <input name="name" required autoComplete="name" className="field text-ivory" />
             </label>
             <label>
               <span className="eyebrow text-gold-300">Phone</span>
-              <input type="tel" autoComplete="tel" className="field text-ivory" />
+              <input name="phone" type="tel" autoComplete="tel" className="field text-ivory" />
             </label>
             <label className="sm:col-span-2">
               <span className="eyebrow text-gold-300">Email</span>
-              <input type="email" required autoComplete="email" className="field text-ivory" />
+              <input name="email" type="email" required autoComplete="email" className="field text-ivory" />
             </label>
           </>
         )}

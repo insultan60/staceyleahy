@@ -8,6 +8,8 @@ import { testimonials } from "@/content/site";
 export default function Testimonials() {
   const [index, setIndex] = useState(0);
   const current = testimonials[index];
+  const gIndex = testimonials.findIndex((t) => t.source === "google");
+  const go = (d: number) => setIndex((index + d + testimonials.length) % testimonials.length);
 
   return (
     <section aria-labelledby="stories-heading" className="relative overflow-hidden bg-forest-950 py-28 text-ivory sm:py-36">
@@ -54,7 +56,44 @@ export default function Testimonials() {
           </ol>
         </div>
 
-        <figure className="flex min-h-[28rem] flex-col justify-center" aria-live="polite">
+        <div className="min-w-0">
+        {/* Right-side toggles: jump to the Google review, or step through stories */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-ivory/15 pb-6">
+          {gIndex >= 0 && (
+            <button
+              type="button"
+              onClick={() => setIndex(gIndex)}
+              aria-pressed={index === gIndex}
+              className={`inline-flex items-center gap-3 rounded-full border px-4 py-2 text-xs tracking-[0.14em] uppercase transition-colors sm:text-sm ${
+                index === gIndex ? "border-gold-400 bg-ivory/10 text-ivory" : "border-ivory/20 text-ivory/70 hover:border-gold-400 hover:text-ivory"
+              }`}
+            >
+              <GoogleG />
+              <span className="tracking-[0.2em] text-gold-300" aria-hidden="true">★★★★★</span>
+              5.0 on Google
+            </button>
+          )}
+          <div className="flex items-center gap-3">
+            <span className="font-display text-lg text-ivory/50 tabular-nums">
+              {String(index + 1).padStart(2, "0")} / {String(testimonials.length).padStart(2, "0")}
+            </span>
+            {[
+              [-1, "Previous story", "←"],
+              [1, "Next story", "→"],
+            ].map(([d, label, arrow]) => (
+              <button
+                key={label as string}
+                type="button"
+                onClick={() => go(d as number)}
+                aria-label={label as string}
+                className="flex size-11 items-center justify-center rounded-full border border-ivory/25 text-lg text-ivory/80 transition-colors hover:border-gold-400 hover:bg-gold-400 hover:text-forest-950"
+              >
+                {arrow}
+              </button>
+            ))}
+          </div>
+        </div>
+        <figure className="flex min-h-[24rem] flex-col justify-center pt-8" aria-live="polite">
           <blockquote
             key={index}
             className={`enter font-display leading-[1.25] text-ivory/95 ${
@@ -85,6 +124,7 @@ export default function Testimonials() {
             </a>
           )}
         </figure>
+        </div>
       </div>
     </section>
   );
