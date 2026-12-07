@@ -83,7 +83,15 @@ export const featuredClosings = closings.filter((c) => c.featured);
 export const neighborhoods = generated.neighborhoods as Neighborhood[];
 export const posts = generated.posts as Post[];
 export const listings = generated.listings as Listing[];
-/** Verified Google review, shown first with a Google badge. */
+/** Verified Google reviews, shown first with a Google badge. */
+const sandraReview: Testimonial = {
+  author: "Sandra V",
+  source: "google",
+  rating: 5,
+  quote:
+    "Working with Stacy Leahy was an amazing experience! We couldn't have asked for a better realtor to guide us through the purchase of our first home. She is knowledgeable, calm, attentive to every detail, and always available to answer our questions and ensure we felt comfortable and supported throughout the entire process. Stacy truly went above and beyond to make our first home-buying experience memorable and wonderful for our entire family. We are incredibly grateful for her dedication, care, and support. We highly recommend her!",
+};
+
 const googleReview: Testimonial = {
   author: "Suzanne & Don",
   source: "google",
@@ -93,7 +101,7 @@ const googleReview: Testimonial = {
     "We had an outstanding experience working with Stacey Leahy to find our new home. From start to finish, Stacey was knowledgeable, professional, responsive, and genuinely committed to helping us find the right fit. She guided us through every step of the process with patience and expertise, making what can often be a stressful experience feel smooth and manageable. Stacey's attention to detail, strong negotiation skills, and dedication to her clients gave us confidence throughout the entire journey. We truly appreciated her honesty, communication, and willingness to go above and beyond to ensure everything went well. We are grateful for her support and would highly recommend Stacey to anyone looking to buy or sell a home. Thank you, Stacey, for helping us find a place we are happy to call home!",
 };
 
-export const testimonials = [googleReview, ...(generated.testimonials as Testimonial[])];
+export const testimonials = [sandraReview, googleReview, ...(generated.testimonials as Testimonial[])];
 export const termsMarkdown = generated.terms as string;
 
 export const getClosing = (slug: string) => closings.find((c) => c.slug === slug);
