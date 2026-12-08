@@ -1,0 +1,54 @@
+{
+  "updated": "2026-12-08T21:50:09.706Z",
+  "active": [],
+  "sold": [
+    {
+      "id": "SR25154063",
+      "address": "22253 Del Valle Street",
+      "city": "Woodland Hills",
+      "zip": "91364",
+      "status": "Sold",
+      "price": "$999,000",
+      "soldPrice": "$950,000",
+      "soldDate": "2025-11-19",
+      "beds": "2",
+      "baths": "2",
+      "sqft": "1488",
+      "type": "Single Family Residence",
+      "remarks": "Exclusive Private showings available by same day appointment. Turn Key Updates include New Roof, Floors, Ceilings & much more! Now priced to sell and perfectly aligned with the current market value. Call to view this updated light-filled mid-century retreat that pairs modern comf",
+      "url": "https://staceyleahyhomes.idxbroker.com/idx/details/listing/e025/SR25154063/22253-Del-Valle-Street-Woodland-Hills-91364"
+    },
+    {
+      "id": "SR24104193",
+      "address": "302 N Lima Street",
+      "city": "Burbank",
+      "zip": "91505",
+      "status": "Sold",
+      "price": "$1,098,000",
+      "soldPrice": "$1,096,600",
+      "soldDate": "2024-07-16",
+      "beds": "2",
+      "baths": "2",
+      "sqft": "1132",
+      "type": "Single Family Residence",
+      "remarks": "Spanish jewel adorned with authentic period detailing. Situated on a cul-de-sac this charming 2BR+1.75BA is located in the esteemed Stevenson school district. Spacious living room has fireplace with brick details and big bay window bringing great natural light. Formal dining room",
+      "url": "https://staceyleahyhomes.idxbroker.com/idx/details/listing/e025/SR24104193/302-N-Lima-Street-Burbank-91505"
+    },
+    {
+      "id": "SR24070610",
+      "address": "12765 Elkwood Street",
+      "city": "North Hollywood",
+      "zip": "91605",
+      "status": "Sold",
+      "price": "$890,000",
+      "soldPrice": "$965,000",
+      "soldDate": "2024-05-30",
+      "beds": "4",
+      "baths": "2",
+      "sqft": "1730",
+      "type": "Single Family Residence",
+      "remarks": "Charming four bedroom and two bath home located at the end of a quiet cul-de-sac that is perfect for privacy, block parties and neighborly fun.  This cozy home boasts a total livable space of 1,730 sqft and is set in a great North Hollywood neighborhood. Offering a comfortable an",
+      "url": "https://staceyleahyhomes.idxbroker.com/idx/details/listing/e025/SR24070610/12765-Elkwood-Street-North-Hollywood-91605"
+    }
+  ]
+}

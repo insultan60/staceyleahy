@@ -3,7 +3,9 @@ import { agent } from "@/content/site";
 const ENDPOINT = process.env.NEXT_PUBLIC_LEAD_ENDPOINT ?? "";
 
 /**
- * Send a website lead. POSTs JSON to NEXT_PUBLIC_LEAD_ENDPOINT (Formspree / Web3Forms URL).
+ * Send a website lead. POSTs JSON to NEXT_PUBLIC_LEAD_ENDPOINT, the lead-api function
+ * (lead-api/api/lead.mjs), which creates the lead in Stacey's IDX Broker account (her MLS CRM)
+ * with the enquiry as a note. Every form on the site goes through here.
  * Until that is set, opens the visitor's email app with the details addressed to Stacey,
  * so no enquiry is ever silently lost.
  */

@@ -1,5 +1,6 @@
 "use client";
 
+import { IDX_LINKS } from "@/lib/mls";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -82,9 +83,15 @@ export default function LeadPopup() {
             <div role="status" className="flex h-full flex-col justify-center">
               <h2 className="font-display text-4xl text-forest-900 sm:text-5xl">Thank you.</h2>
               <p className="mt-4 text-ink-soft">Stacey will be in touch with listings that match what you&apos;re looking for.</p>
-              <button type="button" onClick={close} className="btn-gold mt-8 self-start px-8 py-4 text-sm font-semibold tracking-[0.16em] uppercase">
-                Close
-              </button>
+              <p className="mt-4 text-ink-soft">Want new MLS listings the day they hit the market? Set up your alerts now.</p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a href={IDX_LINKS.alerts} target="_blank" rel="noopener" className="btn-gold px-8 py-4 text-sm font-semibold tracking-[0.16em] uppercase">
+                  Set up listing alerts
+                </a>
+                <Link href="/buy#on-the-market" onClick={close} className="text-sm font-semibold tracking-[0.16em] text-forest-900 uppercase underline decoration-gold-500 underline-offset-8">
+                  Search homes
+                </Link>
+              </div>
             </div>
           ) : (
             <>

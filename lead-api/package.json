@@ -1,0 +1,6 @@
+{
+  "name": "stacey-lead-api",
+  "private": true,
+  "type": "module",
+  "description": "One serverless function: website form -> lead in Stacey's IDX Broker account. Deploy this folder to Vercel on its own (Root Directory: my-app/lead-api)."
+}

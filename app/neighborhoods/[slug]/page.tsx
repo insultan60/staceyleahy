@@ -1,3 +1,5 @@
+import IdxListings, { IdxDisclaimer, idxActive } from "@/components/IdxListings";
+import { MLS_CITIES, mlsSearchUrl } from "@/lib/mls";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -24,6 +26,7 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
   if (!n) notFound();
   const index = neighborhoods.indexOf(n);
   const next = neighborhoods[(index + 1) % neighborhoods.length];
+  const localListings = idxActive.filter((l) => l.city.toLowerCase() === n.name.toLowerCase());
 
   const categories = [...new Set(n.places.map((p) => p.category.split(" · ")[0]))];
   const families = n.withChildren && n.withoutChildren ? Math.round((n.withChildren / (n.withChildren + n.withoutChildren)) * 100) : null;
@@ -146,38 +149,36 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
         </section>
       )}
 
-      {/* Homes here */}
-      {n.listings.length > 0 && (
-        <section className="bg-ivory py-24 sm:py-32">
-          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-            <div className="flex flex-wrap items-end justify-between gap-6">
-              <Reveal as="h2" className="font-display text-5xl leading-none text-forest-900 sm:text-6xl">
-                On the market in <em className="text-gold-600">{n.name}.</em>
-              </Reveal>
-              <Link href="/buy#on-the-market" className="text-sm font-semibold tracking-[0.16em] text-forest-900 uppercase hover:text-gold-600">
-                All homes →
-              </Link>
-            </div>
-            <ul className="mt-12 grid gap-px bg-forest-900/15 sm:grid-cols-2 lg:grid-cols-3">
-              {n.listings.map((l, i) => (
-                <Reveal as="li" key={l.address} delay={(i % 3) * 90} className="group flex flex-col justify-between gap-8 bg-ivory p-8 transition-colors hover:bg-sand">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="font-display text-4xl text-forest-900">{l.price}</p>
-                      <p className="mt-2 text-ink-soft">{l.address}</p>
-                    </div>
-                  </div>
-                  <p className="text-sm tracking-[0.14em] text-forest-900 uppercase">
-                    {[l.beds && `${l.beds} bd`, l.baths && `${l.baths} ba`, l.sqft && `${Number(l.sqft).toLocaleString("en-US")} sq ft`]
-                      .filter(Boolean)
-                      .join(" · ")}
-                  </p>
-                </Reveal>
-              ))}
-            </ul>
+      {/* Homes here: live MLS search for this area, plus any of Stacey's own listings in it */}
+      <section className="bg-ivory py-24 sm:py-32">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <Reveal as="h2" className="font-display text-5xl leading-none text-forest-900 sm:text-6xl">
+              On the market in <em className="text-gold-600">{n.name}.</em>
+            </Reveal>
+            <Link href="/buy#on-the-market" className="text-sm font-semibold tracking-[0.16em] text-forest-900 uppercase hover:text-gold-600">
+              Search all areas →
+            </Link>
           </div>
-        </section>
-      )}
+          {localListings.length > 0 && (
+            <div className="mt-12">
+              <IdxListings items={localListings} />
+            </div>
+          )}
+          <div className="mt-12 flex flex-wrap items-center gap-6">
+            <a
+              href={mlsSearchUrl({ city: MLS_CITIES[n.name] ? n.name : undefined })}
+              target="_blank"
+              rel="noopener"
+              className="shimmer bg-forest-900 px-8 py-4 text-sm font-semibold tracking-[0.16em] text-ivory uppercase transition-colors hover:bg-forest-800"
+            >
+              {MLS_CITIES[n.name] ? `See every home for sale in ${n.name}` : "Search homes for sale"}
+            </a>
+            <p className="max-w-md text-sm text-ink-soft">Live listings from the California Regional MLS, updated throughout the day.</p>
+          </div>
+          {localListings.length > 0 && <IdxDisclaimer />}
+        </div>
+      </section>
 
       {/* Next neighborhood */}
       <Link href={`/neighborhoods/${next.slug}`} className="group relative isolate block overflow-hidden bg-forest-950 text-ivory">

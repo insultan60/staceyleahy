@@ -31,6 +31,11 @@ export default function SiteFooter() {
                 </li>
               ))}
               <li>
+                <Link href="/buy#on-the-market" className="transition-colors hover:text-gold-300">
+                  Search MLS Homes
+                </Link>
+              </li>
+              <li>
                 <Link href="/contact" className="transition-colors hover:text-gold-300">
                   Let&apos;s Talk
                 </Link>

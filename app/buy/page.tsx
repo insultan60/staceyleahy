@@ -1,11 +1,13 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import Image from "next/image";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import Reveal from "@/components/Reveal";
-import ListingsBrowser from "@/components/ListingsBrowser";
+import IdxListings, { IdxDisclaimer, idxActive, idxSold } from "@/components/IdxListings";
+import MlsSearch from "@/components/MlsSearch";
 import ButtonLink from "@/components/ui/ButtonLink";
-import { images, listings } from "@/content/site";
+import { images } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Buy",
@@ -105,29 +107,56 @@ export default function BuyPage() {
         </div>
       </section>
 
-      {/* On the market */}
+      {/* Search the MLS + Stacey's own listings (IDX Broker, CRMLS) */}
       <section id="on-the-market" className="scroll-mt-24 bg-sand py-28 sm:py-36">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div>
               <Reveal as="p" variant="fade" className="eyebrow text-gold-600">
-                On the market now
+                Every home on the MLS
               </Reveal>
               <Reveal as="h2" delay={100} className="mt-4 font-display text-6xl leading-none text-forest-900 sm:text-7xl">
-                Browse <em className="text-gold-600">homes.</em>
+                Search <em className="text-gold-600">homes.</em>
               </Reveal>
             </div>
             <Reveal as="p" delay={150} className="max-w-md text-ink-soft">
-              For photos, disclosures or a private tour, ask Stacey.
+              Live listings from the California Regional MLS. Found one you like? Ask Stacey for a private tour.
             </Reveal>
           </div>
           <div className="mt-12">
-            <ListingsBrowser listings={listings} />
+            <MlsSearch />
           </div>
-          <p className="mt-10 text-xs text-ink-soft/80">
-            Listing information is deemed reliable but not guaranteed, and is subject to change or withdrawal. Most homes
-            shown are listed by other brokerages.
-          </p>
+
+          <div className="mt-24">
+            <h3 className="font-display text-4xl text-forest-900 sm:text-5xl">
+              Stacey&rsquo;s <em className="text-gold-600">listings.</em>
+            </h3>
+            <div className="mt-8">
+              {idxActive.length > 0 ? (
+                <IdxListings items={idxActive} />
+              ) : (
+                <p className="max-w-2xl text-ink-soft">
+                  Stacey has no homes on the market at the moment. Her next listing will appear here, or{" "}
+                  <Link href="/contact" className="text-forest-900 underline decoration-gold-500 underline-offset-4">
+                    ask her about homes coming soon
+                  </Link>
+                  .
+                </p>
+              )}
+            </div>
+          </div>
+
+          {idxSold.length > 0 && (
+            <div className="mt-24">
+              <h3 className="font-display text-4xl text-forest-900 sm:text-5xl">
+                Recently <em className="text-gold-600">sold.</em>
+              </h3>
+              <div className="mt-8">
+                <IdxListings items={idxSold} />
+              </div>
+            </div>
+          )}
+          <IdxDisclaimer />
         </div>
       </section>
 
