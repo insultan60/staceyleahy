@@ -424,3 +424,34 @@ html.motion [data-reveal="wipe"]:not([data-shown]) img {
     opacity: 1;
   }
 }
+
+/* ---------- Custom cursor (desktop only) ---------- */
+.cursor-dot, .cursor-ring { display: none; }
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-dot, .cursor-ring {
+    display: flex; position: fixed; top: 0; left: 0; z-index: 9999;
+    pointer-events: none; border-radius: 9999px; opacity: 0;
+    transform: translate(-100px, -100px);
+  }
+  body.has-cursor .cursor-dot, body.has-cursor .cursor-ring { opacity: 1; }
+  .cursor-dot { width: 7px; height: 7px; background: var(--color-gold-500); }
+  .cursor-ring {
+    align-items: center; justify-content: center;
+    width: 38px; height: 38px;
+    border: 1px solid rgb(201 164 92 / 0.6);
+    background: radial-gradient(circle, rgb(201 164 92 / 0.12), transparent 70%);
+    transition: width 220ms var(--ease-out-soft), height 220ms var(--ease-out-soft),
+      background-color 220ms var(--ease-out-soft), opacity 220ms var(--ease-out-soft);
+  }
+  .cursor-ring.is-hover { width: 56px; height: 56px; }
+  .cursor-ring.is-drag {
+    width: 68px; height: 68px; border-color: transparent;
+    background: rgb(15 34 25 / 0.85); backdrop-filter: blur(2px);
+  }
+  .cursor-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--color-ivory); opacity: 0;
+    transition: opacity 180ms var(--ease-out-soft);
+  }
+  .cursor-ring.is-drag .cursor-label { opacity: 1; }
+}

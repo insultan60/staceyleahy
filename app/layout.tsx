@@ -4,6 +4,7 @@ import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
 import ScrollToTop from "@/components/ScrollToTop";
 import LeadPopup from "@/components/LeadPopup";
+import CustomCursor from "@/components/CustomCursor";
 import MobileCtaBar from "@/components/MobileCtaBar";
 import { VideoProvider } from "@/components/VideoPlayer";
 import "./globals.css";
@@ -62,6 +63,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
           <SiteFooter />
           <LeadPopup />
+          <CustomCursor />
           <MobileCtaBar />
         </VideoProvider>
       </body>
