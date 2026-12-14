@@ -1,11 +1,14 @@
+import ArchMark from "@/components/ArchMark";
+
 type LogoProps = { compass?: boolean; className?: string };
 
-/** "STACEY LEAHY / HOMES" wordmark, optionally followed by the Compass brokerage mark. */
+/** Olive Archway "L" mark + "STACEY LEAHY / HOMES" wordmark, optionally followed by the Compass brokerage mark. */
 export default function Logo({ compass = true, className = "" }: LogoProps) {
   return (
     <span className={`flex items-center gap-4 text-ivory sm:gap-5 ${className}`}>
+      <ArchMark className="h-9 w-auto shrink-0 sm:h-11" />
       <span className="flex flex-col items-center leading-none">
-        <span className="font-display text-[1.45rem] font-medium tracking-[0.12em] sm:text-[1.9rem]">
+        <span className="whitespace-nowrap font-display text-[1.45rem] font-medium tracking-[0.12em] sm:text-[1.9rem]">
           STACEY LEAHY
         </span>
         <span className="mt-1.5 flex w-full items-center gap-3">

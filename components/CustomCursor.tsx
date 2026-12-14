@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import ArchMark from "@/components/ArchMark";
 
 /**
- * Desktop-only custom cursor: a small gold dot that tracks the mouse and a
+ * Desktop-only custom cursor: the gold Archway "L" mark that tracks the mouse and a
  * trailing ring that grows over links/buttons and turns into a "Drag" disc
  * over anything marked data-cursor="drag" (or horizontal scrollers).
  * Hidden on touch devices and when the user prefers reduced motion.
@@ -58,7 +59,9 @@ export default function CustomCursor() {
 
   return (
     <>
-      <div ref={dotRef} className="cursor-dot" aria-hidden="true" />
+      <div ref={dotRef} className="cursor-dot" aria-hidden="true">
+        <ArchMark className="h-full w-full" />
+      </div>
       <div ref={ringRef} className="cursor-ring" aria-hidden="true">
         <span className="cursor-label">Drag</span>
       </div>
