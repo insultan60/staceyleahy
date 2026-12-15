@@ -5,6 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import CtaBand from "@/components/CtaBand";
+import Faq from "@/components/Faq";
+import ButtonLink from "@/components/ui/ButtonLink";
+import { NEIGHBORHOOD_SEO } from "@/content/neighborhood-seo";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/ui/CountUp";
 import ScoreRing from "@/components/ui/ScoreRing";
@@ -16,7 +19,11 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: PageProps<"/neighborhoods/[slug]">): Promise<Metadata> {
   const n = getNeighborhood((await params).slug);
-  return n ? { title: n.name, description: n.tagline } : {};
+  if (!n) return {};
+  const seo = NEIGHBORHOOD_SEO[n.slug];
+  return seo
+    ? { title: { absolute: seo.title }, description: seo.description, keywords: seo.keywords }
+    : { title: n.name, description: n.tagline };
 }
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
@@ -26,6 +33,7 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
   if (!n) notFound();
   const index = neighborhoods.indexOf(n);
   const next = neighborhoods[(index + 1) % neighborhoods.length];
+  const seo = NEIGHBORHOOD_SEO[n.slug];
   const localListings = idxActive.filter((l) => l.city.toLowerCase() === n.name.toLowerCase());
 
   const categories = [...new Set(n.places.map((p) => p.category.split(" · ")[0]))];
@@ -54,13 +62,51 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
             The Neighborhood Edit · {String(index + 1).padStart(2, "0")}
           </p>
           <h1 className="enter mt-4 font-display text-6xl leading-[0.92] sm:text-8xl lg:text-[6.5rem]" style={d(300)}>
-            {n.name}
+            {seo ? seo.h1 : n.name}
           </h1>
           <p className="enter mt-8 max-w-2xl text-lg leading-relaxed text-ivory/80 sm:text-xl" style={d(450)}>
-            {n.tagline}
+            {seo ? seo.heroLine : n.tagline}
           </p>
+          {seo && (
+            <div className="enter mt-10 flex flex-wrap gap-4" style={d(550)}>
+              <ButtonLink href="#on-the-market">See homes for sale</ButtonLink>
+              <ButtonLink href="/book" variant="outline">
+                Talk to Stacey
+              </ButtonLink>
+            </div>
+          )}
         </div>
       </section>
+
+      {/* Living here + at a glance */}
+      {seo && (
+        <section className="bg-ivory pt-24 sm:pt-32">
+          <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1.2fr_0.8fr] lg:gap-20 lg:px-14">
+            <Reveal>
+              <h2 className="font-display text-4xl leading-[1.05] text-forest-900 sm:text-5xl">{seo.livingTitle}</h2>
+              <div className="mt-8 space-y-5 text-lg leading-relaxed text-ink-soft">
+                {seo.living.map((p) => (
+                  <p key={p.slice(0, 24)}>{p}</p>
+                ))}
+              </div>
+            </Reveal>
+            <Reveal delay={150} className="self-start border border-forest-900/15 bg-sand p-8 sm:p-10">
+              <h2 className="eyebrow border-b border-forest-900 pb-3 text-forest-900">{n.name} at a glance</h2>
+              <dl>
+                {seo.glance.map(([k, v]) => (
+                  <div key={k} className="border-b border-forest-900/10 py-4">
+                    <dt className="text-xs font-semibold tracking-[0.14em] text-gold-600 uppercase">{k}</dt>
+                    <dd className="mt-1 text-forest-900">{v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a href="#on-the-market" className="mt-6 inline-block text-sm font-semibold tracking-[0.16em] text-forest-900 uppercase hover:text-gold-600">
+                Search all homes for sale in {n.name} →
+              </a>
+            </Reveal>
+          </div>
+        </section>
+      )}
 
       {/* Key numbers */}
       <section className="bg-ivory py-24 sm:py-32">
@@ -91,7 +137,7 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
             <Bars title="Age" rows={n.ages} />
             <Bars title="Daily commute" rows={n.commute} />
           </div>
-          <p className="mt-10 text-xs text-ink-soft/80">Source: U.S. Census Bureau estimates, as published on staceyleahyhomes.com.</p>
+          <p className="mt-10 text-xs text-ink-soft/80">Source: U.S. Census Bureau, American Community Survey estimates.</p>
         </div>
       </section>
 
@@ -106,6 +152,11 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
               <Reveal as="h2" delay={100} className="mt-6 font-display text-5xl leading-[1.02] sm:text-6xl">
                 Life on foot, <em className="text-gold-300">bike and train.</em>
               </Reveal>
+              {seo && (
+                <Reveal as="p" delay={200} className="mt-8 max-w-xl text-lg leading-relaxed text-ivory/75">
+                  {seo.aroundIntro}
+                </Reveal>
+              )}
             </div>
             <div className="grid grid-cols-1 gap-12 sm:grid-cols-3">
               {scores.map((s) => (
@@ -116,8 +167,37 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
         </section>
       )}
 
+      {/* Curated places (SEO pages) */}
+      {seo && (
+        <section className="bg-sand py-24 sm:py-32">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+            <Reveal as="h2" className="font-display text-5xl leading-none text-forest-900 sm:text-6xl">
+              Local <em className="text-gold-600">favorites.</em>
+            </Reveal>
+            <Reveal as="p" delay={100} className="mt-6 max-w-2xl text-lg text-ink-soft">
+              {seo.favoritesIntro}
+            </Reveal>
+            <div className="mt-14 grid gap-14 md:grid-cols-2 xl:grid-cols-3">
+              {seo.favorites.map((col, ci) => (
+                <Reveal key={col.column} delay={ci * 100}>
+                  <h3 className="eyebrow border-b border-forest-900 pb-3 text-forest-900">{col.column}</h3>
+                  <ul>
+                    {col.items.map((p) => (
+                      <li key={p.name} className="border-b border-forest-900/10 py-4">
+                        <span className="font-display text-xl text-forest-900">{p.name}</span>
+                        <p className="mt-1 text-sm text-ink-soft">{p.text}</p>
+                      </li>
+                    ))}
+                  </ul>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* Places */}
-      {n.places.length > 0 && (
+      {!seo && n.places.length > 0 && (
         <section className="bg-sand py-24 sm:py-32">
           <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
             <Reveal as="h2" className="font-display text-5xl leading-none text-forest-900 sm:text-6xl">
@@ -150,9 +230,14 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
       )}
 
       {/* Homes here: live MLS search for this area, plus any of Stacey's own listings in it */}
-      <section className="bg-ivory py-24 sm:py-32">
+      <section id="on-the-market" className="scroll-mt-24 bg-ivory py-24 sm:py-32">
         <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
-          <div className="flex flex-wrap items-end justify-between gap-6">
+          {seo && (
+            <Reveal as="p" variant="fade" className="eyebrow text-gold-600">
+              {seo.listingsTitle}
+            </Reveal>
+          )}
+          <div className="mt-4 flex flex-wrap items-end justify-between gap-6">
             <Reveal as="h2" className="font-display text-5xl leading-none text-forest-900 sm:text-6xl">
               On the market in <em className="text-gold-600">{n.name}.</em>
             </Reveal>
@@ -160,6 +245,7 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
               Search all areas →
             </Link>
           </div>
+          {seo && <Reveal as="p" delay={100} className="mt-6 max-w-3xl text-lg leading-relaxed text-ink-soft">{seo.listingsIntro}</Reveal>}
           {localListings.length > 0 && (
             <div className="mt-12">
               <IdxListings items={localListings} />
@@ -177,8 +263,55 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
             <p className="max-w-md text-sm text-ink-soft">Live listings from the California Regional MLS, updated throughout the day.</p>
           </div>
           {localListings.length > 0 && <IdxDisclaimer />}
+
+          {seo && (
+            <div className="mt-20">
+              <Reveal as="h2" className="font-display text-4xl text-forest-900 sm:text-5xl">
+                Types of homes in <em className="text-gold-600">{n.name}.</em>
+              </Reveal>
+              <div className="mt-10 grid gap-px bg-forest-900/15 md:grid-cols-3">
+                {seo.homeTypes.map((t, i) => (
+                  <Reveal key={t.title} delay={i * 100} className="bg-ivory p-8 sm:p-10">
+                    <h3 className="font-display text-3xl text-forest-900">{t.title}</h3>
+                    <p className="mt-3 leading-relaxed text-ink-soft">{t.text}</p>
+                  </Reveal>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
       </section>
+
+      {/* Working with Stacey */}
+      {seo && (
+        <section className="bg-forest-900 py-24 text-ivory sm:py-32">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+            <Reveal as="p" variant="fade" className="eyebrow text-gold-300">
+              Working with Stacey in {n.name}
+            </Reveal>
+            <Reveal as="h2" delay={100} className="mt-6 max-w-3xl font-display text-5xl leading-[1.02] sm:text-6xl">
+              {seo.agentTitle}
+            </Reveal>
+            <Reveal as="p" delay={200} className="mt-8 max-w-3xl text-lg leading-relaxed text-ivory/75">
+              {seo.agent}
+            </Reveal>
+            <div className="mt-12 grid gap-px bg-ivory/10 md:grid-cols-2">
+              <Reveal className="bg-forest-900 p-8 sm:p-10">
+                <h3 className="font-display text-3xl">Buying in {n.name}?</h3>
+                <p className="mt-3 text-ivory/70">Get a custom search and new-listing alerts.</p>
+                <div className="mt-6"><ButtonLink href="/buy">Start your search</ButtonLink></div>
+              </Reveal>
+              <Reveal delay={100} className="bg-forest-900 p-8 sm:p-10">
+                <h3 className="font-display text-3xl">Selling in {n.name}?</h3>
+                <p className="mt-3 text-ivory/70">Find out what your home is worth and how to sell it faster, for more.</p>
+                <div className="mt-6"><ButtonLink href="/sell#valuation">What&apos;s my home worth?</ButtonLink></div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {seo && <Faq title={seo.faqTitle} items={seo.faqs} note="*Compass Concierge is subject to terms and eligibility." />}
 
       {/* Next neighborhood */}
       <Link href={`/neighborhoods/${next.slug}`} className="group relative isolate block overflow-hidden bg-forest-950 text-ivory">
@@ -193,6 +326,19 @@ export default async function NeighborhoodPage({ params }: PageProps<"/neighborh
           </span>
         </div>
       </Link>
+      {seo && (
+        <nav aria-label="Nearby neighborhoods" className="bg-forest-950 pb-10 text-sm text-ivory/70">
+          <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+            Nearby:{" "}
+            {seo.nearby.map((x, i) => (
+              <span key={x.href}>
+                {i > 0 && " · "}
+                <Link href={x.href} className="text-gold-300 hover:underline">{x.name} real estate</Link>
+              </span>
+            ))}
+          </div>
+        </nav>
+      )}
 
       <CtaBand title={<>Thinking about <em className="text-gold-300">{n.name}?</em></>} />
     </>
