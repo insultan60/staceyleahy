@@ -24,11 +24,11 @@ const sans = Figtree({
 export const metadata: Metadata = {
   metadataBase: new URL("https://staceyleahyhomes.com"),
   title: {
-    default: "Stacey Leahy Homes | Real Estate With a Point of View",
+    default: "Studio City Real Estate Agent | Stacey Leahy, Compass",
     template: "%s | Stacey Leahy Homes",
   },
   description:
-    "Stacey Leahy, Compass real estate agent in Studio City. Local insight, strategic guidance and real conversations across Los Angeles, Burbank, Toluca Lake and Studio City.",
+    "Buying or selling in Studio City? Compass agent Stacey Leahy offers local insight and pricing strategy in Studio City, Toluca Lake & Burbank. Book a call.",
   openGraph: {
     title: "Stacey Leahy Homes | Real Estate With a Point of View",
     description: "Local insight. Strategic guidance. Real conversations.",

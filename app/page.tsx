@@ -7,6 +7,7 @@ import TwoPaths from "@/components/home/TwoPaths";
 import JournalPreview from "@/components/home/JournalPreview";
 import AboutTeaser from "@/components/home/AboutTeaser";
 import Testimonials from "@/components/home/Testimonials";
+import HomeGuide from "@/components/home/HomeGuide";
 import CtaBand from "@/components/CtaBand";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
       <DealsRail />
       <NeighborhoodIndex />
       <TwoPaths />
+      <HomeGuide />
       <JournalPreview />
       <AboutTeaser />
       <Testimonials />

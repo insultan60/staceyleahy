@@ -4,9 +4,11 @@ import ButtonLink from "../ui/ButtonLink";
 import { images } from "@/content/site";
 
 const PILLARS = [
-  ["Compass", "Based in the Studio City office, serving Los Angeles County."],
-  ["Pricing Strategy Advisor", "Certified to price for the market you're actually in."],
-  ["In person, every week", "Stacey tours new listings herself. Photos tell only part of the story."],
+  ["Pricing strategy, backed by training", "Stacey is a certified Pricing Strategy Advisor, so your price is built on data and a clear plan, not a guess."],
+  ["Local knowledge, in person", "She tours new listings herself every week, because online photos only tell part of the story."],
+  ["A numbers-first background", "Before real estate, Stacey worked as an accountant, a banker and a sales leader. That shows up in how she negotiates and how she explains the math."],
+  ["Responsive and direct", "Straight answers and fast replies, from first call to closing."],
+  ["Compass behind you", "Stacey works from the Compass Studio City office at 12001 Ventura Place, Suite 100, serving clients throughout Los Angeles County."],
 ];
 
 /** The point of view: a short statement beside a framed interior, with three supporting points. */
@@ -20,11 +22,11 @@ export default function Statement() {
               <span className="block h-px w-10 bg-gold-500" />A point of view
             </Reveal>
             <Reveal as="h2" delay={100} className="mt-6 font-display text-4xl leading-[1.08] text-forest-900 sm:text-5xl">
-              Real estate is <em className="text-gold-600">personal.</em>
+              Why Studio City clients choose <em className="text-gold-600">Stacey Leahy.</em>
             </Reveal>
             <Reveal as="p" delay={200} className="mt-6 max-w-md text-lg leading-relaxed text-ink-soft">
-              Stacey treats every home as if it were her own, from the first walkthrough to the final signature. You get
-              straight answers, a plan built on real numbers and someone who picks up the phone.
+              Choosing among real estate agents in Studio City, CA comes down to three things: whether they know the
+              neighborhood, whether they know the numbers, and whether they pick up the phone. Here&apos;s how Stacey works.
             </Reveal>
             <Reveal delay={300} className="mt-9">
               <ButtonLink href="/about" variant="ghost">
@@ -58,7 +60,7 @@ export default function Statement() {
           </Reveal>
         </div>
 
-        <ol className="mt-24 grid gap-4 sm:grid-cols-3">
+        <ol className="mt-24 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
           {PILLARS.map(([title, body], i) => (
             <Reveal
               as="li"

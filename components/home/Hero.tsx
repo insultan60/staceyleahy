@@ -93,10 +93,10 @@ export default function Hero() {
                 </span>
               ))}
             </p>
-            <h1 className="mt-8 font-display text-[2.9rem] leading-[1] font-medium tracking-[-0.01em] sm:text-6xl xl:text-[4.4rem]">
+            <h1 className="mt-8 font-display text-[2.5rem] leading-[1] font-medium tracking-[-0.01em] sm:text-5xl xl:text-[3.9rem]">
               <span className="block overflow-hidden pb-[0.06em]">
                 <span className="enter block" style={delay(300)}>
-                  Real Estate With a
+                  Studio City Real Estate Agent With a
                 </span>
               </span>
               <span className="block overflow-hidden pb-[0.06em]">
@@ -111,6 +111,11 @@ export default function Hero() {
               <br />
               Real conversations.
             </p>
+            <p className="enter mt-4 max-w-md text-sm leading-relaxed text-ivory/70" style={delay(720)}>
+              Stacey Leahy is a Studio City real estate agent with Compass, helping buyers and sellers across Studio City,
+              Toluca Lake, Burbank and greater Los Angeles: straight answers, numbers-based planning, and a reply when you
+              call.
+            </p>
             <div className="enter mt-8 flex flex-wrap items-center gap-x-6 gap-y-4" style={delay(800)}>
               <Link
                 href="/contact"
@@ -120,7 +125,7 @@ export default function Hero() {
                 <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
               <Link href="/buy#on-the-market" className="text-xs font-semibold tracking-[0.16em] text-ivory uppercase underline decoration-gold-400 underline-offset-8 hover:text-gold-300">
-                Search homes
+                Search Studio City homes
               </Link>
               <Link href="/book" className="text-xs font-semibold tracking-[0.16em] text-ivory uppercase underline decoration-gold-400 underline-offset-8 hover:text-gold-300">
                 Book a call

@@ -31,14 +31,18 @@ export default function AboutTeaser() {
             <span className="block h-px w-10 bg-gold-500" />
             About Stacey
           </Reveal>
+          <Reveal as="h2" delay={50} className="mt-6 font-display text-3xl text-forest-900 sm:text-4xl">
+            Meet Stacey Leahy, your <em className="text-gold-600">Studio City realtor.</em>
+          </Reveal>
           <Reveal as="blockquote" delay={100} className="mt-8 font-display text-4xl leading-[1.15] text-forest-900 sm:text-5xl">
             &ldquo;Open communication, kindness and integrity are the foundation of{" "}
             <em className="text-gold-600">any negotiation.</em>&rdquo;
           </Reveal>
           <Reveal as="p" delay={200} className="mt-8 max-w-xl text-lg leading-relaxed text-ink-soft">
-            Accountant, banker, sales leader and now one of the Valley&apos;s most hands-on agents. Stacey&apos;s
-            &ldquo;Home Everything&rdquo; approach covers moving, painting, landscaping, staging and more, so her clients
-            never manage it alone.
+            Stacey has always been the person who reads the fine print. Her years as an accountant, banker and sales
+            leader taught her how deals are built, and how to negotiate them. As your Studio City realtor, she brings that
+            discipline to every purchase and sale, with the warmth of someone who lives and works in the neighborhood.
+            She is a Compass agent and a Pricing Strategy Advisor.
           </Reveal>
           <Reveal delay={300} className="mt-10 flex flex-wrap items-center gap-8">
             <ButtonLink href="/about" variant="dark">

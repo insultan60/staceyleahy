@@ -21,9 +21,26 @@ export default function NeighborhoodIndex() {
             <span className="block h-px w-10 bg-gold-400" />
             The Neighborhood Edit
           </Reveal>
-          <Reveal as="p" delay={100} className="mt-6 max-w-lg text-lg leading-relaxed text-ivory/70">
-            Six areas Stacey knows street by street. Choose one for its numbers, its favorite places and the homes on
-            the market there now.
+          <Reveal as="h2" delay={100} className="mt-6 max-w-2xl font-display text-4xl leading-[1.08] sm:text-5xl">
+            Studio City real estate: <em className="text-gold-300">what to know before you buy or sell.</em>
+          </Reveal>
+          <Reveal as="div" delay={150} className="mt-6 max-w-2xl space-y-4 text-lg leading-relaxed text-ivory/70">
+            <p>
+              Studio City sits in the San Fernando Valley, close to the studios and still feeling like its own village.
+              Its character is easy to spot: Ventura Boulevard&apos;s restaurants and shops, the café-lined blocks of
+              Tujunga Village, Fryman Canyon trails, and the studio lot that gave the neighborhood its name.
+            </p>
+            <p>
+              The housing mix is just as varied. Studio City real estate runs from flat, walkable streets to hillside
+              homes with canyon views, and from classic single-family houses to condos and townhomes. Many buyers
+              searching Studio City, Los Angeles houses for sale find that the right block matters as much as the right
+              house, and that&apos;s where local knowledge pays off.
+            </p>
+            <p>
+              <Link href="/neighborhoods/studio-city" className="text-gold-300 underline underline-offset-4 hover:text-ivory">
+                Explore the Studio City guide →
+              </Link>
+            </p>
           </Reveal>
 
           <ol className="mt-14 border-t border-ivory/15">
