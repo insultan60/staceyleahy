@@ -28,8 +28,8 @@ export default function HomeGuide() {
   return (
     <>
       <section className="bg-ivory py-24 sm:py-32">
-        <div className="mx-auto grid max-w-[1440px] gap-px bg-forest-900/15 px-5 sm:px-8 lg:grid-cols-2 lg:px-14">
-          <Reveal className="bg-ivory py-10 lg:pr-14">
+        <div className="mx-auto grid max-w-[1440px] px-5 sm:px-8 lg:grid-cols-2 lg:px-14">
+          <Reveal className="border-b border-forest-900/15 pb-12 lg:border-r lg:border-b-0 lg:pr-14 lg:pb-0">
             <p className="eyebrow text-gold-600">Buy</p>
             <h3 className="mt-4 font-display text-4xl text-forest-900 sm:text-5xl">Buying a home in Studio City</h3>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
@@ -43,7 +43,7 @@ export default function HomeGuide() {
               <ButtonLink href="/buy" variant="ghost">Talk to Stacey about buying</ButtonLink>
             </div>
           </Reveal>
-          <Reveal delay={150} className="bg-ivory py-10 lg:pl-14">
+          <Reveal delay={150} className="pt-12 lg:pt-0 lg:pl-14">
             <p className="eyebrow text-gold-600">Sell</p>
             <h3 className="mt-4 font-display text-4xl text-forest-900 sm:text-5xl">Selling your Studio City house</h3>
             <p className="mt-6 text-lg leading-relaxed text-ink-soft">
