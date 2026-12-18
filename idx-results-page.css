@@ -209,3 +209,11 @@ body, #idx-results-wrapper { background: #f6f1e7 !important; }
   #idx-results-content > #IDX-map,
   #IDX-map.idx-map { position: relative !important; top: 0 !important; height: 360px !important; min-height: 360px !important; }
 }
+
+/* ─── Hidden form fields ─────────────────────────────────────
+   IDX keeps search state in text inputs marked .IDX-hidden that
+   sit directly inside the filter form; the flex row above made
+   them show up as empty boxes ("e025", "1"). Keep them hidden. */
+#IDX-refinementSearchForm .IDX-hidden,
+#IDX-refinementSearchForm > input.IDX-hidden,
+.IDX-hidden { display: none !important; }

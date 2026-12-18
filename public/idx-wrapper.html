@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<!--
+  IDX Broker Dynamic Wrapper source. NOT a page of the live site.
+
+  IDX Broker fetches this file and splices its MLS search markup between the
+  #idxStart and #idxStop divs, then serves the result on
+  search.staceyleahyhomes.com. It is plain static HTML on purpose: a live
+  Next.js page would hydrate and delete IDX's injected content.
+
+  Set in IDX Broker → Design → Website → Wrappers → Global → Dynamic:
+    https://www.staceyleahyhomes.com/idx-wrapper.html
+  then "Clear Wrapper Cache". Keep in sync with SiteHeader.tsx / SiteFooter.tsx by hand.
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Home Search | Stacey Leahy Homes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Figtree:wght@400;500;600&display=swap" />
+  <style>
+    :root {
+      --forest-950: #0b1a13; --forest-900: #0f2219; --forest-800: #163226;
+      --gold-300: #ead7a4; --gold-500: #c9a45c; --gold-600: #a9853f;
+      --ivory: #f6f1e7; --sand: #ebe2d1; --ink: #1d1c19;
+      --display: "Cormorant Garamond", Georgia, serif;
+      --sans: "Figtree", system-ui, -apple-system, sans-serif;
+    }
+    body { margin: 0; background: var(--ivory); color: var(--ink); font-family: var(--sans); }
+    .sl-wrap { max-width: 1440px; margin: 0 auto; padding: 0 20px; box-sizing: border-box; }
+    @media (min-width: 640px) { .sl-wrap { padding: 0 32px; } }
+    @media (min-width: 1024px) { .sl-wrap { padding: 0 56px; } }
+    .sl-header a, .sl-footer a { color: inherit; text-decoration: none; transition: color .3s; }
+
+    /* Header */
+    .sl-header { background: var(--forest-900); color: var(--ivory); position: sticky; top: 0; z-index: 1000; box-shadow: 0 10px 30px -20px rgba(0,0,0,.8); }
+    .sl-header .sl-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 84px; }
+    .sl-brand { display: flex; align-items: center; gap: 18px; }
+    .sl-brand svg { height: 44px; width: auto; color: var(--ivory); }
+    .sl-brand .sl-div { width: 1px; height: 34px; background: rgba(201,164,92,.7); }
+    .sl-brand .sl-compass { font-size: 12.8px; font-weight: 500; letter-spacing: .28em; }
+    .sl-nav { display: none; align-items: center; gap: 28px; white-space: nowrap; font-size: 15.5px; }
+    .sl-nav a { color: rgba(246,241,231,.8); }
+    .sl-nav a:hover, .sl-nav a.is-active { color: var(--ivory); }
+    .sl-nav a.is-active { box-shadow: inset 0 -1px 0 var(--gold-500); padding-bottom: 4px; }
+    .sl-actions { display: flex; align-items: center; gap: 12px; }
+    .sl-btn { display: inline-flex; align-items: center; white-space: nowrap; padding: 12px 24px; font-size: 15px; font-weight: 500; }
+    .sl-btn-gold { background: linear-gradient(90deg, var(--gold-500), var(--gold-300)); color: var(--forest-950) !important; }
+    .sl-btn-line { border: 1px solid var(--gold-500); color: var(--ivory); }
+    .sl-btn-line:hover { background: var(--gold-500); color: var(--forest-950) !important; }
+    .sl-hide-sm { display: none; }
+    @media (min-width: 640px) { .sl-hide-sm { display: inline-flex; } }
+    @media (min-width: 1280px) { .sl-nav { display: flex; } }
+
+    /* Footer */
+    .sl-footer { background: var(--forest-950); color: rgba(246,241,231,.8); margin-top: 64px; font-size: 15px; }
+    .sl-footer .sl-wrap { padding-top: 72px; padding-bottom: 36px; }
+    .sl-fgrid { display: grid; gap: 48px; }
+    @media (min-width: 1024px) { .sl-fgrid { grid-template-columns: 1.3fr .7fr 1fr; } }
+    .sl-ftitle { font-family: var(--display); font-size: 40px; line-height: 1.1; color: var(--ivory); margin: 0; }
+    .sl-ftitle em { color: var(--gold-300); }
+    .sl-eyebrow { font-size: 11.5px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; color: var(--gold-300); margin: 0 0 20px; }
+    .sl-footer ul { list-style: none; margin: 0; padding: 0; }
+    .sl-footer li { margin: 0 0 10px; }
+    .sl-footer a:hover { color: var(--gold-300); }
+    .sl-phone { font-family: var(--display); font-size: 26px; color: var(--ivory) !important; }
+    .sl-social { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; font-size: 14px; }
+    .sl-legal { margin-top: 56px; border-top: 1px solid rgba(246,241,231,.1); padding-top: 28px; font-size: 12px; line-height: 1.7; color: rgba(246,241,231,.5); }
+    .sl-legal p { margin: 0 0 14px; }
+    .sl-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  </style>
+</head>
+<body>
+
+  <header class="sl-header">
+    <div class="sl-wrap">
+      <a class="sl-brand" href="https://www.staceyleahyhomes.com/" aria-label="Stacey Leahy Homes, home">
+        <svg viewBox="0 0 636 662" fill="currentColor" fill-rule="evenodd" aria-hidden="true"><path d="M0 662V318A318 318 0 0 1 636 318V662Z M231 219V482H438V384H320V219Z" /></svg>
+        <span class="sl-div" aria-hidden="true"></span>
+        <span class="sl-compass">COMPASS</span>
+      </a>
+      <nav class="sl-nav" aria-label="Main">
+        <a href="https://www.staceyleahyhomes.com/buy">Buy</a>
+        <a href="https://www.staceyleahyhomes.com/home-search" class="is-active">Home Search</a>
+        <a href="https://www.staceyleahyhomes.com/sell">Sell</a>
+        <a href="https://www.staceyleahyhomes.com/neighborhoods">Neighborhoods</a>
+        <a href="https://www.staceyleahyhomes.com/behind-the-deal">Behind the Deal</a>
+        <a href="https://www.staceyleahyhomes.com/stacey-asks">Stacey Asks</a>
+        <a href="https://www.staceyleahyhomes.com/about">About</a>
+      </nav>
+      <div class="sl-actions">
+        <a href="https://www.staceyleahyhomes.com/book" class="sl-btn sl-btn-gold sl-hide-sm">Book a Call</a>
+        <a href="https://www.staceyleahyhomes.com/contact" class="sl-btn sl-btn-line">Let's Talk</a>
+      </div>
+    </div>
+  </header>
+
+  <div id="idxStart"></div>
+  <div id="idxStop"></div>
+
+  <footer class="sl-footer">
+    <div class="sl-wrap">
+      <div class="sl-fgrid">
+        <div>
+          <p class="sl-ftitle">Ready to find<br /><em>your next home?</em></p>
+          <p style="max-width:380px;color:rgba(246,241,231,.6);margin-top:16px">Stacey can tour any home you find here and tell you what the photos leave out.</p>
+          <p style="margin-top:24px"><a href="https://www.staceyleahyhomes.com/book" class="sl-btn sl-btn-gold">Book a Call</a></p>
+        </div>
+        <nav aria-label="Explore">
+          <p class="sl-eyebrow">Explore</p>
+          <ul>
+            <li><a href="https://www.staceyleahyhomes.com/buy">Buy</a></li>
+            <li><a href="https://www.staceyleahyhomes.com/home-search">Home Search</a></li>
+            <li><a href="https://www.staceyleahyhomes.com/sell">Sell</a></li>
+            <li><a href="https://www.staceyleahyhomes.com/neighborhoods">Neighborhoods</a></li>
+            <li><a href="https://www.staceyleahyhomes.com/behind-the-deal">Behind the Deal</a></li>
+            <li><a href="https://www.staceyleahyhomes.com/stacey-asks">Stacey Asks</a></li>
+            <li><a href="https://www.staceyleahyhomes.com/about">About</a></li>
+          </ul>
+        </nav>
+        <div>
+          <p class="sl-eyebrow">Stacey Leahy · Compass</p>
+          <a href="tel:+14245228484" class="sl-phone">(424) 522-8484</a><br />
+          <a href="mailto:stacey.leahy@compass.com">stacey.leahy@compass.com</a>
+          <p style="margin:12px 0 0">12001 Ventura Pl Ste 100<br />Studio City, CA 91604</p>
+          <div class="sl-social">
+            <a href="https://www.instagram.com/staceyleahy_homeeverything/" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a href="https://www.facebook.com/StaceyLeahyhomes/" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.linkedin.com/in/stacey-leahy-59645070/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a href="https://www.youtube.com/channel/UCExwexNn676sGzaCXa3YPGw" target="_blank" rel="noopener noreferrer">YouTube</a>
+            <a href="https://www.zillow.com/profile/staceyleahy" target="_blank" rel="noopener noreferrer">Zillow</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sl-legal">
+        <p>Stacey Leahy | CA DRE# 02093550 · Compass California, Inc. | CA DRE# 01991628</p>
+        <p>Stacey Leahy is a real estate associate broker licensed by the state of California affiliated with Compass. Compass is a real estate broker licensed by the state of California and abides by equal housing opportunity laws. All material presented herein is intended for informational purposes only. Information is compiled from sources deemed reliable but is subject to errors, omissions, changes in price, condition, sale, or withdrawal without notice. No statement is made as to accuracy of any description. All measurements and square footages are approximate. This is not intended to solicit property already listed. Nothing herein shall be construed as legal, accounting or other professional advice outside the realm of real estate brokerage.</p>
+        <p class="sl-bottom"><span>© 2026 Stacey Leahy Homes. All rights reserved.</span><a href="https://www.staceyleahyhomes.com/terms">Terms &amp; privacy</a></p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
