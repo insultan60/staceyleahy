@@ -58,6 +58,7 @@ export default function HomeSearch({ active, sold }: { active: IdxListing[]; sol
   const [open, setOpen] = useState<Pill>(null);
   const [view, setView] = useState<"list" | "map">("list");
   const [hovered, setHovered] = useState<string | null>(null);
+  const [broken, setBroken] = useState<Set<string>>(new Set());
   const barRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -273,13 +274,13 @@ export default function HomeSearch({ active, sold }: { active: IdxListing[]; sol
                   <li key={l.id} onMouseEnter={() => setHovered(l.id)} onMouseLeave={() => setHovered(null)}>
                     <a href={l.url} target="_blank" rel="noopener" className="group block overflow-hidden rounded-2xl bg-white shadow-[0_0_0_1px_rgb(15_34_25/0.1)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_0_0_1px_var(--color-gold-500),0_24px_40px_-28px_rgb(15_34_25/0.5)]">
                       <div className="relative aspect-[4/3] overflow-hidden bg-forest-800">
-                        {l.photo ? (
+                        {l.photo && !broken.has(l.id) ? (
                           // eslint-disable-next-line @next/next/no-img-element
-                          <img src={`${BASE}${l.photo}`} alt={l.address} loading="lazy" className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
+                          <img src={`${BASE}/api/photo?url=${encodeURIComponent(l.photo)}`} alt={l.address} loading="lazy" onError={() => setBroken((b) => new Set(b).add(l.id))} className="size-full object-cover transition-transform duration-700 group-hover:scale-105" />
                         ) : (
                           <div className="flex size-full flex-col items-center justify-center gap-2 bg-[radial-gradient(circle_at_30%_20%,var(--color-forest-700),var(--color-forest-950))] text-gold-300">
                             <span className="font-display text-3xl">{l.city}</span>
-                            <span className="text-[0.68rem] tracking-[0.2em] text-ivory/60 uppercase">Photos on listing page</span>
+                            <span className="text-[0.68rem] tracking-[0.2em] text-ivory/60 uppercase">View photos</span>
                           </div>
                         )}
                         <span className={`absolute top-4 left-4 rounded-full px-3 py-1 text-[0.68rem] font-semibold tracking-[0.16em] uppercase ${isSold ? "bg-ivory text-forest-900" : "bg-forest-900 text-gold-300"}`}>

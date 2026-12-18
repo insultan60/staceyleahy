@@ -12,17 +12,11 @@ export const metadata: Metadata = {
 export default function HomeSearchPage() {
   return (
     <>
+      {/* Slim band: room for the fixed header, then straight into the search */}
       <section className="bg-forest-900 text-ivory">
-        <div className="mx-auto max-w-[1600px] px-5 pt-32 pb-12 sm:px-8 lg:px-10 lg:pt-40">
-          <p className="eyebrow text-gold-300">Home search</p>
-          <h1 className="mt-4 max-w-3xl font-display text-[2.4rem] leading-[1.08] sm:text-5xl lg:text-6xl">
-            Real Estate &amp; Homes in Studio City &amp; Los Angeles
-          </h1>
-          <p className="mt-6 max-w-2xl leading-relaxed text-ivory/75">
-            Search every home for sale on the MLS, including Studio City, Sherman Oaks, Burbank and the Valley. Filter by price,
-            bedrooms, bathrooms and property type, then save your search to get new listings by email. Stacey can schedule a tour of
-            any home you find.
-          </p>
+        <div className="mx-auto flex max-w-[1600px] flex-wrap items-baseline justify-between gap-x-6 gap-y-1 px-5 pt-24 pb-5 sm:px-8 lg:px-10 lg:pt-32">
+          <h1 className="font-display text-2xl sm:text-3xl">Homes for Sale in Studio City &amp; Los Angeles</h1>
+          <p className="text-sm text-ivory/65">Filter, save your search, and Stacey can tour any home with you.</p>
         </div>
       </section>
 

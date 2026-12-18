@@ -16,7 +16,10 @@
       "sqft": "1488",
       "type": "Single Family Residence",
       "remarks": "Exclusive Private showings available by same day appointment. Turn Key Updates include New Roof, Floors, Ceilings & much more! Now priced to sell and perfectly aligned with the current market value. Call to view this updated light-filled mid-century retreat that pairs modern comf",
-      "url": "https://staceyleahyhomes.idxbroker.com/idx/details/listing/e025/SR25154063/22253-Del-Valle-Street-Woodland-Hills-91364"
+      "url": "https://staceyleahyhomes.idxbroker.com/idx/details/listing/e025/SR25154063/22253-Del-Valle-Street-Woodland-Hills-91364",
+      "photo": "https://api.cotality.com/trestle/Media/Property/PHOTO-Jpeg/1118975668/1/MzczLzgzMTIvMjA/MjAvMTY4MzYvMTc2MzU4NTExMw/jiNkpzxtMO0Xzw0oLxrbO9TZX1SRHJLByHPOWxSg6iw",
+      "lat": 34.16729,
+      "lng": -118.61161
     },
     {
       "id": "SR24104193",
@@ -32,7 +35,10 @@
       "sqft": "1132",
       "type": "Single Family Residence",
       "remarks": "Spanish jewel adorned with authentic period detailing. Situated on a cul-de-sac this charming 2BR+1.75BA is located in the esteemed Stevenson school district. Spacious living room has fireplace with brick details and big bay window bringing great natural light. Formal dining room",
-      "url": "https://staceyleahyhomes.idxbroker.com/idx/details/listing/e025/SR24104193/302-N-Lima-Street-Burbank-91505"
+      "url": "https://staceyleahyhomes.idxbroker.com/idx/details/listing/e025/SR24104193/302-N-Lima-Street-Burbank-91505",
+      "photo": "https://api-trestle.corelogic.com/trestle/Media/CRMLS/Property/PHOTO-jpeg/1075768597/1/MzczLzgzMTIvMjA/MjAvMTY4MzYvMTcyMTE2MjQyNQ/Vc4RdwVQZgi5dsGXxf5T2y7nGBZibWbW7ZISaveYH2c",
+      "lat": 34.1571,
+      "lng": -118.33815
     },
     {
       "id": "SR24070610",
@@ -48,7 +54,10 @@
       "sqft": "1730",
       "type": "Single Family Residence",
       "remarks": "Charming four bedroom and two bath home located at the end of a quiet cul-de-sac that is perfect for privacy, block parties and neighborly fun.  This cozy home boasts a total livable space of 1,730 sqft and is set in a great North Hollywood neighborhood. Offering a comfortable an",
-      "url": "https://staceyleahyhomes.idxbroker.com/idx/details/listing/e025/SR24070610/12765-Elkwood-Street-North-Hollywood-91605"
+      "url": "https://staceyleahyhomes.idxbroker.com/idx/details/listing/e025/SR24070610/12765-Elkwood-Street-North-Hollywood-91605",
+      "photo": "https://api-trestle.corelogic.com/trestle/Media/CRMLS/Property/PHOTO-jpeg/1067975508/1/MzczLzgzMTIvMjA/MjAvMTY4MzYvMTcyMDY0ODQ0Nw/4tV03LaNUdOpNM8gMWLXYLp4UCxOfqwa8PWg5GVuUl8",
+      "lat": 34.21218,
+      "lng": -118.41242
     }
   ]
 }
