@@ -186,3 +186,26 @@ body, #idx-results-wrapper { background: #f6f1e7 !important; }
 .idx-listing-card:hover { transform: translateY(-3px); box-shadow: 0 0 0 1px #c9a45c, 0 24px 40px -28px rgba(15,34,25,0.5) !important; }
 .IDX-newSearch:hover, .IDX-modifySearch:hover,
 #IDX-saveSearch:hover, .IDX-saveSearch:hover { border-color: #c9a45c !important; color: #a9853f !important; }
+
+/* ─── Map fix: keep the map visible beside the cards ─────────
+   IDX sizes the map from its parent's height; with the flex row
+   above it collapsed to 0. Give it its own height and keep it
+   pinned while the cards scroll. */
+#idx-results-content > #IDX-map,
+#IDX-map.idx-map {
+  align-self: flex-start !important;
+  position: sticky !important;
+  top: 20px !important;
+  height: 75vh !important;
+  min-height: 520px !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  display: block !important;
+  visibility: visible !important;
+}
+#IDX-map .leaflet-container,
+#IDX-map > div { height: 100% !important; width: 100% !important; }
+@media (max-width: 768px) {
+  #idx-results-content > #IDX-map,
+  #IDX-map.idx-map { position: relative !important; top: 0 !important; height: 360px !important; min-height: 360px !important; }
+}
