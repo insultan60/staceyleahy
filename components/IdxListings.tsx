@@ -16,6 +16,10 @@ export type IdxListing = {
   type: string;
   remarks: string;
   url: string;
+  /** Added by scripts/fetch-idx.mjs; missing in older snapshots. */
+  lat?: number | null;
+  lng?: number | null;
+  photo?: string;
 };
 
 export const idxActive = idx.active as IdxListing[];

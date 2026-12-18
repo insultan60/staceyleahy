@@ -124,6 +124,7 @@ export const agent = {
 
 export const nav = [
   { label: "Buy", href: "/buy" },
+  { label: "Home Search", href: "/home-search" },
   { label: "Sell", href: "/sell" },
   { label: "Neighborhoods", href: "/neighborhoods" },
   { label: "Behind the Deal", href: "/behind-the-deal" },

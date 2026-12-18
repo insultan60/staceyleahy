@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import Logo from "./Logo";
+import ArchMark from "./ArchMark";
 import { nav } from "@/content/site";
 
 export default function SiteHeader() {
@@ -46,10 +46,14 @@ export default function SiteHeader() {
     >
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-6 px-5 sm:px-8 lg:px-14">
         <Link href="/" aria-label="Stacey Leahy Homes, home">
-          <Logo />
+          <span className="flex items-center gap-4 text-ivory sm:gap-5">
+            <ArchMark className="h-11 w-auto shrink-0 sm:h-12" />
+            <span className="h-9 w-px bg-gold-500/70" aria-hidden="true" />
+            <span className="text-[0.8rem] font-medium tracking-[0.28em]">COMPASS</span>
+          </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-7 whitespace-nowrap xl:flex">
           {nav.map((item) => (
             <Link
               key={item.href}
@@ -62,12 +66,12 @@ export default function SiteHeader() {
               {item.label}
             </Link>
           ))}
-          <Link href="/book" className="btn-gold px-6 py-3 text-[0.95rem] font-medium">
+          <Link href="/book" className="btn-gold whitespace-nowrap px-6 py-3 text-[0.95rem] font-medium">
             Book a Call
           </Link>
           <Link
             href="/contact"
-            className="shimmer border border-gold-500 px-7 py-3 text-[0.95rem] font-medium text-ivory transition-colors duration-300 hover:bg-gold-500 hover:text-forest-950"
+            className="shimmer whitespace-nowrap border border-gold-500 px-7 py-3 text-[0.95rem] font-medium text-ivory transition-colors duration-300 hover:bg-gold-500 hover:text-forest-950"
           >
             Let&apos;s Talk
           </Link>

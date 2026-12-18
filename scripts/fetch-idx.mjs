@@ -14,7 +14,7 @@
  * Photos are not copied: the MLS photo host refuses requests from anywhere but
  * IDX's own pages, so each card links to Stacey's IDX listing page instead.
  */
-import { readFileSync, writeFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
@@ -72,11 +72,39 @@ function map(r) {
     type: r.propSubType || r.idxPropType || "",
     remarks: (r.remarksConcat || "").slice(0, 280),
     url: r.fullDetailsURL || "",
+    lat: num(r.latitude) ? Number(r.latitude) : null,
+    lng: r.longitude && Number(r.longitude) ? Number(r.longitude) : null,
+    photo: "",
+    _photoSrc: (r.image && (r.image["0"]?.url || r.image[0]?.url)) || "",
   };
 }
 
 /** Leases put the monthly rent in the price field; they are not shown. */
 const isLease = (r) => /lease/i.test(r.propType || r.idxPropType || "");
+
+/**
+ * The MLS photo host only serves IDX's own pages, so the first photo of each
+ * listing is copied into public/idx-photos at build time (sent with IDX's
+ * referer). A photo that cannot be fetched just leaves the card on its placeholder.
+ */
+async function savePhotos(list) {
+  const dir = path.join(root, "public", "idx-photos");
+  mkdirSync(dir, { recursive: true });
+  for (const l of list) {
+    const src = l._photoSrc;
+    delete l._photoSrc;
+    if (!src) continue;
+    try {
+      const res = await fetch(src, { headers: { Referer: "https://staceyleahyhomes.idxbroker.com/" } });
+      if (!res.ok) continue;
+      const file = `${String(l.id).replace(/[^a-z0-9_-]/gi, "")}.jpg`;
+      writeFileSync(path.join(dir, file), Buffer.from(await res.arrayBuffer()));
+      l.photo = `/idx-photos/${file}`;
+    } catch {
+      /* keep placeholder */
+    }
+  }
+}
 
 const key = readKey();
 if (!key) {
@@ -94,6 +122,7 @@ try {
       .map(map)
       .sort((a, b) => (b.soldDate || "").localeCompare(a.soldDate || "")),
   };
+  await savePhotos([...out.active, ...out.sold]);
   writeFileSync(OUT, JSON.stringify(out, null, 2) + "\n");
   console.log(`[fetch-idx] ${out.active.length} active, ${out.sold.length} sold/pending -> content/idx.json`);
 } catch (err) {

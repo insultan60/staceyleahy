@@ -44,12 +44,16 @@ export const PROPERTY_TYPES: Record<string, string> = {
 
 export type MlsQuery = { city?: string; minPrice?: string; maxPrice?: string; beds?: string; baths?: string; type?: string };
 
-export function mlsSearchUrl(q: MlsQuery = {}): string {
+/** allAreas: with no city picked, limit results to all of Stacey's areas instead of the whole MLS. */
+export function mlsSearchUrl(q: MlsQuery = {}, allAreas = false): string {
   const p = new URLSearchParams({ idxID: "e025", pt: q.type || "1" });
   const cityId = q.city ? MLS_CITIES[q.city] : undefined;
   if (cityId) {
     p.set("ccz", "city");
     p.append("city[]", cityId);
+  } else if (allAreas) {
+    p.set("ccz", "city");
+    for (const id of Object.values(MLS_CITIES)) p.append("city[]", id);
   }
   if (q.minPrice) p.set("lp", q.minPrice);
   if (q.maxPrice) p.set("hp", q.maxPrice);
