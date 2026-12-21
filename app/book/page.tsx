@@ -1,3 +1,4 @@
+import BookingFrame from "@/components/BookingFrame";
 import type { Metadata } from "next";
 import Link from "next/link";
 import Reveal from "@/components/Reveal";
@@ -64,12 +65,7 @@ export default function BookPage() {
         <div className="mx-auto grid max-w-[1440px] gap-14 px-5 sm:px-8 lg:grid-cols-[1.6fr_0.9fr] lg:px-14">
           <Reveal>
             <div className="overflow-hidden border border-forest-900/15 bg-white">
-              <iframe
-                src={agent.bookingEmbed}
-                title="Book a consultation with Stacey Leahy"
-                className="block h-[760px] w-full sm:h-[680px]"
-                loading="lazy"
-              />
+              <BookingFrame src={agent.bookingEmbed} />
             </div>
             <p className="mt-4 text-sm text-ink-soft">
               Calendar not loading?{" "}
