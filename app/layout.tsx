@@ -23,6 +23,7 @@ const sans = Figtree({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://staceyleahyhomes.com"),
+  verification: { google: "ZXW_Wt12jXvRur9xey6BSDURqHX9M0Tjhnj8EyeiF5E" },
   title: {
     default: "Studio City Real Estate Agent | Stacey Leahy, Compass",
     template: "%s | Stacey Leahy Homes",
