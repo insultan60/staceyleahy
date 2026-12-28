@@ -43,7 +43,7 @@ export default function AboutPage() {
             client <em className="text-gold-300">relationship.</em>
           </>
         }
-        intro="Professionalism, privacy and dedication, from the first conversation to long after the keys change hands."
+        intro="Professionalism, privacy and discretion, from the first conversation to long after the keys change hands."
         image={images.staceyCard}
         imageAlt="Stacey Leahy"
       />
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
           <div>
             <Reveal as="p" className="font-display text-4xl leading-[1.2] text-forest-900 sm:text-5xl">
-              Those looking to be treated with the utmost professionalism, privacy and dedication need look no further
+              Those looking to be treated with the utmost professionalism, privacy and discretion need look no further
               than <em className="text-gold-600">Stacey Leahy.</em>
             </Reveal>
             <div className="mt-12 space-y-6 text-lg leading-[1.85] text-ink-soft">

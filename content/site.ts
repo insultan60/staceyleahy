@@ -133,12 +133,11 @@ export const nav = [
 ];
 
 export const socials = [
-  { label: "Instagram", href: "https://www.instagram.com/staceyleahy_homeeverything/" },
+  { label: "Instagram", href: "https://www.instagram.com/staceyleahyhomes/" },
   { label: "Facebook", href: "https://www.facebook.com/StaceyLeahyhomes/" },
   { label: "LinkedIn", href: "https://www.linkedin.com/in/stacey-leahy-59645070/" },
   { label: "YouTube", href: "https://www.youtube.com/channel/UCExwexNn676sGzaCXa3YPGw" },
-  { label: "Zillow", href: "https://www.zillow.com/profile/staceyleahy" },
-  { label: "Yelp", href: "https://www.yelp.com/biz/stacey-leahy-compass-los-angeles" },
+  { label: "Google Reviews", href: "https://www.google.com/maps/search/?api=1&query=Stacey+Leahy+Compass+12001+Ventura+Pl+Studio+City+CA" },
 ];
 
 export type HeroVideo =
