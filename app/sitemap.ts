@@ -1,15 +1,11 @@
 import type { MetadataRoute } from "next";
 import { closings, neighborhoods, posts } from "@/content/site";
 
-export const dynamic = "force-static";
-
 const BASE = "https://www.staceyleahyhomes.com";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
   const page = (path: string, priority: number): MetadataRoute.Sitemap[number] => ({
     url: `${BASE}${path}`,
-    lastModified: now,
     changeFrequency: "weekly",
     priority,
   });
