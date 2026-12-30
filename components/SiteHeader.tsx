@@ -53,7 +53,7 @@ export default function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Main" className="hidden items-center gap-7 whitespace-nowrap xl:flex">
+        <nav aria-label="Main" className="hidden items-center gap-5 whitespace-nowrap xl:flex min-[1400px]:gap-7">
           {nav.map((item) => (
             <Link
               key={item.href}

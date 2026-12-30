@@ -1,3 +1,4 @@
+import blog from "./blog.json";
 import generated from "./generated.json";
 
 export type SiteImage = { src: string; width: number; height: number };
@@ -63,6 +64,9 @@ export type Post = {
   image: SiteImage | null;
 };
 
+/** Guides from the SEO docs, published under /blog. `seoTitle` is the full title tag. */
+export type BlogPost = Post & { seoTitle: string; faqs: { q: string; a: string }[] };
+
 export type Listing = {
   name: string;
   price: string;
@@ -82,6 +86,7 @@ export const closings = generated.closings as Closing[];
 export const featuredClosings = closings.filter((c) => c.featured);
 export const neighborhoods = generated.neighborhoods as Neighborhood[];
 export const posts = generated.posts as Post[];
+export const blogPosts = blog as BlogPost[];
 export const listings = generated.listings as Listing[];
 /** Verified Google reviews, shown first with a Google badge. */
 const sandraReview: Testimonial = {
@@ -107,6 +112,7 @@ export const termsMarkdown = generated.terms as string;
 export const getClosing = (slug: string) => closings.find((c) => c.slug === slug);
 export const getNeighborhood = (slug: string) => neighborhoods.find((n) => n.slug === slug);
 export const getPost = (slug: string) => posts.find((p) => p.slug === slug);
+export const getBlogPost = (slug: string) => blogPosts.find((p) => p.slug === slug);
 
 export const agent = {
   name: "Stacey Leahy",
@@ -129,6 +135,7 @@ export const nav = [
   { label: "Neighborhoods", href: "/neighborhoods" },
   { label: "Behind the Deal", href: "/behind-the-deal" },
   { label: "Stacey Asks", href: "/stacey-asks" },
+  { label: "Blog", href: "/blog" },
   { label: "About", href: "/about" },
 ];
 
