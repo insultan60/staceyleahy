@@ -19,9 +19,15 @@ export function generateStaticParams() {
   return closings.map((c) => ({ slug: c.slug }));
 }
 
+/** Search descriptions for closings that have no summary of their own. */
+const DESCRIPTIONS: Record<string, string> = {
+  "543-n-plymouth-blvd":
+    "See 543 N Plymouth Blvd in Los Angeles, a $1,685,413 sale from Stacey Leahy’s past closings. Stacey is a Compass agent based in Studio City.",
+};
+
 export async function generateMetadata({ params }: PageProps<"/behind-the-deal/[slug]">): Promise<Metadata> {
   const c = getClosing((await params).slug);
-  return c ? { title: `${c.name}, ${c.area}`, description: c.summary } : {};
+  return c ? { title: `${c.name}, ${c.area}`, description: c.summary || DESCRIPTIONS[c.slug] } : {};
 }
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;

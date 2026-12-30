@@ -7,6 +7,7 @@ import LeadPopup from "@/components/LeadPopup";
 import CustomCursor from "@/components/CustomCursor";
 import MobileCtaBar from "@/components/MobileCtaBar";
 import { VideoProvider } from "@/components/VideoPlayer";
+import { SITE_URL } from "@/lib/schema";
 import "./globals.css";
 
 const display = Cormorant_Garamond({
@@ -22,7 +23,9 @@ const sans = Figtree({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://staceyleahyhomes.com"),
+  metadataBase: new URL(SITE_URL),
+  // "./" resolves to each page's own address, so every page points to itself
+  alternates: { canonical: "./" },
   verification: { google: "ZXW_Wt12jXvRur9xey6BSDURqHX9M0Tjhnj8EyeiF5E" },
   title: {
     default: "Studio City Real Estate Agent | Stacey Leahy, Compass",

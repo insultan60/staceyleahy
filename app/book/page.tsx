@@ -1,38 +1,26 @@
 import BookingFrame from "@/components/BookingFrame";
 import type { Metadata } from "next";
 import Link from "next/link";
+import JsonLd from "@/components/JsonLd";
 import Reveal from "@/components/Reveal";
 import { agent } from "@/content/site";
+import { agentSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
-  title: "Book a Consultation with Stacey Leahy | Studio City Real Estate Agent",
+  title: { absolute: "Book a Consultation | Stacey Leahy, Studio City" },
   description:
     "Schedule a free consultation with Stacey Leahy, Compass real estate agent in Studio City. Talk through buying, selling or your home's value in Studio City, Burbank, Toluca Lake and Los Angeles.",
-  alternates: { canonical: "/book" },
   openGraph: {
     title: "Book a Consultation with Stacey Leahy",
     description: "Pick a time that suits you for a free call about buying or selling in Los Angeles.",
+    images: ["/images/home/hero-palms.jpg"],
   },
 };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 
 const schema = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  name: "Stacey Leahy | Compass",
-  url: "https://staceyleahyhomes.com",
-  telephone: "+1-424-522-8484",
-  email: agent.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: agent.office[0],
-    addressLocality: "Studio City",
-    addressRegion: "CA",
-    postalCode: "91604",
-    addressCountry: "US",
-  },
-  areaServed: agent.areas,
+  ...agentSchema,
   potentialAction: {
     "@type": "ReserveAction",
     name: "Book a consultation",
@@ -43,7 +31,7 @@ const schema = {
 export default function BookPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={schema} />
       <section className="bg-forest-900 text-ivory">
         <div className="mx-auto max-w-[1440px] px-5 pt-36 pb-16 sm:px-8 lg:px-14 lg:pt-44 lg:pb-20">
           <nav aria-label="Breadcrumb" className="enter text-xs tracking-[0.18em] text-ivory/55 uppercase" style={d(100)}>

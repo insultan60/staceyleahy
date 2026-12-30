@@ -6,7 +6,6 @@ export const metadata: Metadata = {
   title: { absolute: "Studio City & Los Angeles Homes for Sale | Stacey Leahy" },
   description:
     "Search every home for sale on the MLS in Studio City, Sherman Oaks, Burbank, Toluca Lake and across Los Angeles. Filter by price, beds, baths and type with Stacey Leahy, Compass.",
-  alternates: { canonical: "/home-search" },
 };
 
 export default function HomeSearchPage() {

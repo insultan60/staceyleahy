@@ -9,18 +9,15 @@ import { images } from "@/content/site";
 import { sendLead } from "@/lib/lead";
 
 /**
- * "Tailored listings" lead popup. Shows at most once per visitor (remembered for 30 days):
- * after 30s on the site, or when they move to leave on desktop. Never on contact/book.
+ * "Tailored listings" lead popup. Shows once per visitor: after 30s on a page, or once they
+ * have scrolled halfway down it (never in the first 5s). Never on contact/book.
  * Leads go through lib/lead.ts.
  */
 const KEY = "sl-lead-popup";
 const DELAY_MS = 30000;
-const SNOOZE_MS = 30 * 24 * 60 * 60 * 1000;
+const MIN_MS = 5000;
 
-const seen = () => {
-  const v = localStorage.getItem(KEY);
-  return !!v && (v === "subscribed" || Date.now() - Number(v) < SNOOZE_MS);
-};
+const seen = () => !!localStorage.getItem(KEY);
 
 export default function LeadPopup() {
   const pathname = usePathname();
@@ -36,9 +33,13 @@ export default function LeadPopup() {
       setOpen(true);
     };
     const t = setTimeout(show, DELAY_MS);
-    const onLeave = (e: MouseEvent) => { if (e.clientY <= 0) show(); };
-    document.addEventListener("mouseout", onLeave);
-    return () => { clearTimeout(t); document.removeEventListener("mouseout", onLeave); };
+    const start = Date.now();
+    const onScroll = () => {
+      const room = document.documentElement.scrollHeight - window.innerHeight;
+      if (Date.now() - start > MIN_MS && room > 0 && window.scrollY > room / 2) show();
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => { clearTimeout(t); window.removeEventListener("scroll", onScroll); };
   }, [pathname]);
 
   useEffect(() => {
@@ -69,16 +70,17 @@ export default function LeadPopup() {
       onCancel={(e) => { e.preventDefault(); close(); }}
       onClick={(e) => { if (e.target === e.currentTarget) close(); }}
       aria-labelledby="lead-title"
-      className="m-auto w-[min(92vw,1100px)] max-w-none bg-transparent p-0 backdrop:bg-forest-950/75 backdrop:backdrop-blur-sm"
+      className="m-auto w-[min(92vw,720px)] max-w-none bg-transparent p-0 backdrop:bg-forest-950/75 backdrop:backdrop-blur-sm"
     >
-      <div className="grid overflow-hidden bg-ivory text-ink md:grid-cols-[1.15fr_1fr]">
-        <div className="relative hidden min-h-[520px] md:block">
-          <Image src={images.buy.src} alt="" fill sizes="560px" className="object-cover" />
+      {/* The close button sits outside the scrolling part, so it stays visible on short screens */}
+      <button type="button" onClick={close} aria-label="Close" className="absolute top-2 right-2 z-10 flex size-11 items-center justify-center rounded-full bg-ivory text-3xl leading-none text-forest-900 hover:text-gold-600">
+        ×
+      </button>
+      <div className="grid max-h-[85svh] overflow-y-auto bg-ivory text-ink md:grid-cols-[0.7fr_1fr]">
+        <div className="relative hidden md:block">
+          <Image src={images.buy.src} alt="" fill sizes="300px" className="object-cover" />
         </div>
-        <div className="relative px-7 py-12 sm:px-12 sm:py-16">
-          <button type="button" onClick={close} aria-label="Close" className="absolute top-4 right-4 flex size-11 items-center justify-center text-3xl leading-none text-forest-900 hover:text-gold-600">
-            ×
-          </button>
+        <div className="px-6 py-10 sm:px-9">
           {state === "done" ? (
             <div role="status" className="flex h-full flex-col justify-center">
               <h2 className="font-display text-4xl text-forest-900 sm:text-5xl">Thank you.</h2>
@@ -95,14 +97,14 @@ export default function LeadPopup() {
             </div>
           ) : (
             <>
-              <h2 id="lead-title" className="font-display text-4xl leading-tight text-forest-900 uppercase sm:text-5xl">
+              <h2 id="lead-title" className="font-display text-3xl leading-tight text-forest-900 uppercase sm:text-4xl">
                 Tailored listings <br />
                 <em className="text-gold-600 normal-case">for you</em>
               </h2>
               <p className="mt-5 text-sm leading-relaxed tracking-[0.06em] text-ink-soft uppercase">
                 Say goodbye to endless searching. Get listings tailored to your dream home criteria sent directly to your inbox.
               </p>
-              <form onSubmit={submit} className="mt-8 space-y-5">
+              <form onSubmit={submit} className="mt-6 space-y-4">
                 <label className="block">
                   <span className="sr-only">Email</span>
                   <input name="email" type="email" required placeholder="Email" autoComplete="email" className="w-full border border-forest-900/25 bg-white px-4 py-3.5 text-ink outline-none focus:border-gold-500" />

@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Article from "@/components/Article";
+import JsonLd from "@/components/JsonLd";
 import { agent, blogPosts, getBlogPost, posts } from "@/content/site";
-
-const BASE = "https://www.staceyleahyhomes.com";
+import { articleSchema } from "@/lib/schema";
 
 export function generateStaticParams() {
   return blogPosts.map((p) => ({ slug: p.slug }));
@@ -12,26 +12,15 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const p = getBlogPost((await params).slug);
   if (!p) return {};
-  return { title: { absolute: p.seoTitle }, description: p.description, alternates: { canonical: `${BASE}/blog/${p.slug}` } };
+  return { title: { absolute: p.seoTitle }, description: p.description };
 }
 
 export default async function BlogArticlePage({ params }: PageProps<"/blog/[slug]">) {
   const post = getBlogPost((await params).slug);
   if (!post) notFound();
 
-  const url = `${BASE}/blog/${post.slug}`;
   const schema = [
-    {
-      "@context": "https://schema.org",
-      "@type": "BlogPosting",
-      headline: post.title,
-      description: post.description,
-      datePublished: post.iso,
-      dateModified: post.iso,
-      mainEntityOfPage: url,
-      ...(post.image && { image: `${BASE}${post.image.src}` }),
-      author: { "@type": "Person", name: agent.name, url: `${BASE}/about` },
-    },
+    articleSchema(post, "/blog"),
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -43,7 +32,7 @@ export default async function BlogArticlePage({ params }: PageProps<"/blog/[slug
   return (
     <>
       <Article post={post} base="/blog" section="Blog" more={more} byline={`Compass · Studio City · CA DRE# ${agent.dre}`} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
+      <JsonLd data={schema} />
     </>
   );
 }

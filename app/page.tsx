@@ -9,10 +9,13 @@ import AboutTeaser from "@/components/home/AboutTeaser";
 import Testimonials from "@/components/home/Testimonials";
 import HomeGuide from "@/components/home/HomeGuide";
 import CtaBand from "@/components/CtaBand";
+import JsonLd from "@/components/JsonLd";
+import { agentSchema } from "@/lib/schema";
 
 export default function Home() {
   return (
     <>
+      <JsonLd data={agentSchema} />
       <Hero />
       <AreaMarquee />
       <Statement />

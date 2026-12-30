@@ -8,7 +8,6 @@ import { blogPosts } from "@/content/site";
 export const metadata: Metadata = {
   title: "Blog",
   description: "Guides from Stacey Leahy, a Compass agent in Studio City, on buying a home in Los Angeles: offers, condos, townhouses and what to check first.",
-  alternates: { canonical: "https://www.staceyleahyhomes.com/blog" },
 };
 
 const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;

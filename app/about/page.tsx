@@ -6,6 +6,8 @@ import Reveal from "@/components/Reveal";
 import ArchImage from "@/components/ui/ArchImage";
 import Testimonials from "@/components/home/Testimonials";
 import { agent, images } from "@/content/site";
+import JsonLd from "@/components/JsonLd";
+import { agentSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "About Stacey",
@@ -33,6 +35,7 @@ const LIFE = [
 export default function AboutPage() {
   return (
     <>
+      <JsonLd data={agentSchema} />
       <PageHero
         eyebrow="About Stacey"
         crumbs={[{ label: "About" }]}

@@ -88,7 +88,7 @@ export default function SiteFooter() {
         {/* Oversized wordmark */}
         <p
           aria-hidden="true"
-          className="mt-24 text-center font-display text-[12.5vw] leading-[0.8] tracking-[0.04em] whitespace-nowrap text-outline [--stroke:rgb(201_164_92/0.28)] xl:text-[11.5rem]"
+          className="mt-24 text-center font-display text-[min(11.9vw,11.1rem)] leading-[0.8] tracking-[0.04em] whitespace-nowrap text-outline [--stroke:rgb(201_164_92/0.28)]"
         >
           STACEY LEAHY
         </p>

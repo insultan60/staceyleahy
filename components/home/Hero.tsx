@@ -95,8 +95,8 @@ export default function Hero() {
             </p>
             <h1 className="mt-8 font-display text-[2.5rem] leading-[1] font-medium tracking-[-0.01em] sm:text-5xl xl:text-[3.9rem]">
               <span className="block overflow-hidden pb-[0.06em]">
-                <span className="enter block" style={delay(300)}>
-                  Studio City Real Estate Agent With a
+                <span className="enter block text-balance" style={delay(300)}>
+                  Studio City Real Estate Agent With&nbsp;a
                 </span>
               </span>
               <span className="block overflow-hidden pb-[0.06em]">

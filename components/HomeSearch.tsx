@@ -91,7 +91,9 @@ export default function HomeSearch({ active, sold }: { active: IdxListing[]; sol
     );
   }, [active, sold, status, q, sort]);
 
-  const mlsUrl = useMemo(() => mlsSearchUrl(q, true), [q]);
+  // Until a visitor picks a filter, the full MLS search opens on Studio City, newest first
+  const untouched = !Object.values(q).some(Boolean);
+  const mlsUrl = useMemo(() => mlsSearchUrl(untouched ? { city: "Studio City" } : q, true), [q, untouched]);
   const set = (k: keyof MlsQuery, v: string | undefined) => setQ((s) => ({ ...s, [k]: v || undefined }));
   const matches = text ? CITIES.filter((c) => c.toLowerCase().includes(text.toLowerCase())) : CITIES;
   const pickCity = (c: string | undefined) => (set("city", c), setText(c ?? ""), setSuggest(false));
@@ -104,6 +106,7 @@ export default function HomeSearch({ active, sold }: { active: IdxListing[]; sol
   const statusLabel = { all: "Status", active: "For sale", sold: "Sold" }[status];
   const sortLabel = { newest: "Newest", high: "Price: high to low", low: "Price: low to high" }[sort];
   const place = q.city ?? "Stacey's areas";
+  const mlsPlace = untouched ? "Studio City" : place;
 
   return (
     <>
@@ -257,7 +260,7 @@ export default function HomeSearch({ active, sold }: { active: IdxListing[]; sol
               <div className="max-w-lg">
                 <p className="font-display text-2xl">No homes for sale from Stacey right now</p>
                 <p className="mt-2 text-sm leading-relaxed text-ivory/70">
-                  Her recent sales are below. To see every home for sale in {place}, run this search across the full MLS.
+                  Her recent sales are below. To see every home for sale in {mlsPlace}, run this search across the full MLS.
                 </p>
               </div>
               <a href={mlsUrl} target="_blank" rel="noopener" className="btn-gold px-6 py-3.5 text-sm font-semibold tracking-[0.14em] whitespace-nowrap uppercase">
@@ -303,7 +306,7 @@ export default function HomeSearch({ active, sold }: { active: IdxListing[]; sol
           ) : (
             <div className="mt-6 rounded-2xl border border-dashed border-forest-900/20 p-10 text-center">
               <p className="font-display text-2xl text-forest-900">None of Stacey&rsquo;s listings match these filters</p>
-              <p className="mt-2 text-sm text-ink-soft">The full MLS has many more. Run the same search across every active listing in {place}.</p>
+              <p className="mt-2 text-sm text-ink-soft">The full MLS has many more. Run the same search across every active listing in {mlsPlace}.</p>
               <div className="mt-6 flex flex-wrap justify-center gap-3">
                 <a href={mlsUrl} target="_blank" rel="noopener" className="btn-gold px-6 py-3.5 text-sm font-semibold tracking-[0.14em] uppercase">Search the full MLS</a>
                 <button type="button" onClick={clear} className="border border-forest-900/30 px-6 py-3.5 text-sm font-semibold tracking-[0.14em] text-forest-900 uppercase hover:border-gold-500">Clear filters</button>

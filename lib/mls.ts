@@ -64,7 +64,8 @@ export function mlsSearchUrl(q: MlsQuery = {}, allAreas = false): string {
 }
 
 export const IDX_LINKS = {
-  map: `${IDX_HOST}/idx/map/mapsearch`,
+  /** Opens on Studio City homes, newest first. */
+  map: `${IDX_HOST}/idx/map/mapsearch?idxID=e025&pt=1&ccz=city&city[]=${MLS_CITIES["Studio City"]}&srt=newest`,
   advanced: `${IDX_HOST}/idx/search/advanced`,
   alerts: `${IDX_HOST}/idx/search/emailupdatesignup`,
 };

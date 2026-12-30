@@ -4,6 +4,8 @@ import Link from "next/link";
 import ContactForm from "@/components/ContactForm";
 import Reveal from "@/components/Reveal";
 import { agent, images, socials } from "@/content/site";
+import JsonLd from "@/components/JsonLd";
+import { agentSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Let's Talk",
@@ -15,6 +17,7 @@ const d = (ms: number) => ({ "--d": `${ms}ms` }) as React.CSSProperties;
 export default function ContactPage() {
   return (
     <>
+      <JsonLd data={agentSchema} />
       <section className="relative isolate overflow-hidden bg-forest-900 text-ivory">
         <Image src={images.contactWide.src} alt="" fill priority sizes="100vw" className="ken-burns -z-20 object-cover opacity-30" />
         <div className="absolute inset-0 -z-10 bg-linear-to-b from-forest-900/60 to-forest-900" />

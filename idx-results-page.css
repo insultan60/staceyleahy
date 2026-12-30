@@ -217,3 +217,44 @@ body, #idx-results-wrapper { background: #f6f1e7 !important; }
 #IDX-refinementSearchForm .IDX-hidden,
 #IDX-refinementSearchForm > input.IDX-hidden,
 .IDX-hidden { display: none !important; }
+
+/* ─── Blue buttons, tabs and badges → brand green and gold (all IDX pages) ─── */
+.IDX-btn.IDX-btn-primary,
+#IDX-formSubmit,
+#IDX-submitBtn,
+#IDX-loginSubmit {
+  background: #c9a45c !important;
+  border-color: #c9a45c !important;
+  color: #0f2219 !important;
+}
+.IDX-btn.IDX-btn-primary:hover,
+.IDX-btn.IDX-btn-primary:focus-visible,
+#IDX-formSubmit:hover,
+#IDX-submitBtn:hover,
+#IDX-loginSubmit:hover {
+  background: #0f2219 !important;
+  border-color: #0f2219 !important;
+  color: #f6f1e7 !important;
+}
+.idx-nav-button,
+.IDX-searchNavItem.IDX-active,
+.IDX-searchNavItem.IDX-active a,
+.IDX-reduced,
+.IDX-pagination .IDX-active,
+.IDX-pagination .IDX-active a,
+li.IDX-active,
+li.IDX-active a,
+#listing-results-count__chip {
+  background: #0f2219 !important;
+  border-color: #0f2219 !important;
+  color: #f6f1e7 !important;
+}
+.idx-nav-button:hover,
+.idx-nav-button__active {
+  background: #c9a45c !important;
+  border-color: #c9a45c !important;
+  color: #0f2219 !important;
+}
+.searching-dot {
+  background: #c9a45c !important;
+}
